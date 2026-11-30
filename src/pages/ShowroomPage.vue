@@ -54,15 +54,14 @@ async function toggleEnquire(vehicleId) {
 const galleryRefs = {}
 const PAGE_SIZE = 18
 const currentPage = ref(1)
-const sortBy = ref('default')
+const sortBy = ref('price-asc')
 const sortOptions = [
-  { value: 'default', label: 'Price - Default' },
   { value: 'price-asc', label: 'Price - Low to High' },
   { value: 'price-desc', label: 'Price - High to Low' },
   { value: 'mileage-asc', label: 'Mileage - Low to High' },
 ]
 const sortLabel = computed(
-  () => sortOptions.find((opt) => opt.value === sortBy.value)?.label ?? 'Price - Default',
+  () => sortOptions.find((opt) => opt.value === sortBy.value)?.label ?? 'Price - Low to High',
 )
 const topSearchRef = ref(null)
 const showStickyFilters = ref(false)
@@ -243,7 +242,11 @@ const filteredVehicles = computed(() => {
   })
 
   if (sortBy.value === 'price-asc') {
-    return [...list].sort((a, b) => a.priceValue - b.priceValue)
+    return [...list].sort((a, b) => {
+      const aVal = a.priceValue > 0 ? a.priceValue : Number.POSITIVE_INFINITY
+      const bVal = b.priceValue > 0 ? b.priceValue : Number.POSITIVE_INFINITY
+      return aVal - bVal
+    })
   }
   if (sortBy.value === 'price-desc') {
     return [...list].sort((a, b) => b.priceValue - a.priceValue)
@@ -329,7 +332,7 @@ const hasActiveFilters = computed(() => {
   return (
     activeFilterCount.value > 0 ||
     Boolean(query.value.trim()) ||
-    sortBy.value !== 'default'
+    sortBy.value !== 'price-asc'
   )
 })
 
@@ -347,7 +350,7 @@ function resetFilters() {
   selectedFuel.value = ''
   selectedBodyType.value = ''
   selectedDealer.value = ''
-  sortBy.value = 'default'
+  sortBy.value = 'price-asc'
   if (typeof window !== 'undefined' && window.location.hash.startsWith('#showroom?')) {
     window.history.replaceState(null, '', '#showroom')
   }
@@ -650,7 +653,6 @@ function onCardClick(vehicleId, event) {
                     aria-label="Sort By"
                     class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
                   >
-                    <option value="default">Sort By</option>
                     <option value="price-asc">Price - Low to High</option>
                     <option value="price-desc">Price - High to Low</option>
                     <option value="mileage-asc">Mileage - Low to High</option>
