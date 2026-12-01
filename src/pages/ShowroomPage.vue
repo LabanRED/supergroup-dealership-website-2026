@@ -115,13 +115,15 @@ const selectedConditions = ref([])
 const selectedTransmissions = ref([])
 const selectedFuels = ref([])
 
-function toggleSelection(listRef, value) {
-  if (listRef.value.includes(value)) {
-    listRef.value = listRef.value.filter((item) => item !== value)
-  } else {
-    listRef.value = [...listRef.value, value]
-  }
+function toggleArrayItem(listRef, value) {
+  listRef.value = listRef.value.includes(value)
+    ? listRef.value.filter((item) => item !== value)
+    : [...listRef.value, value]
 }
+
+const toggleCondition = (val) => toggleArrayItem(selectedConditions, val)
+const toggleTransmission = (val) => toggleArrayItem(selectedTransmissions, val)
+const toggleFuel = (val) => toggleArrayItem(selectedFuels, val)
 
 const modelsByMake = computed(() => {
   const map = {}
@@ -866,7 +868,7 @@ function onCardClick(vehicleId, event) {
                     ? 'bg-[#0072BC] border-[#0072BC] text-white'
                     : 'bg-white border-neutral-200 text-neutral-700 hover:border-[#0072BC]'
                 "
-                @click="toggleSelection(selectedConditions, cond)"
+                @click="toggleCondition(cond)"
               >
                 {{ cond }}
               </button>
@@ -1024,7 +1026,7 @@ function onCardClick(vehicleId, event) {
                     ? 'bg-[#0072BC] border-[#0072BC] text-white'
                     : 'bg-white border-neutral-200 text-neutral-700 hover:border-[#0072BC]'
                 "
-                @click="toggleSelection(selectedTransmissions, trans)"
+                @click="toggleTransmission(trans)"
               >
                 {{ trans }}
               </button>
@@ -1064,7 +1066,7 @@ function onCardClick(vehicleId, event) {
                     ? 'bg-[#0072BC] border-[#0072BC] text-white'
                     : 'bg-white border-neutral-200 text-neutral-700 hover:border-[#0072BC]'
                 "
-                @click="toggleSelection(selectedFuels, fuel)"
+                @click="toggleFuel(fuel)"
               >
                 {{ fuel }}
               </button>
