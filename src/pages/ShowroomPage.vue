@@ -342,6 +342,14 @@ function clearAllAndReset() {
   filtersOpen.value = false
 }
 
+function handleSearchSubmit() {
+  if (!hasActiveFilters.value) {
+    window.location.hash = '#featured-showroom'
+    return
+  }
+  filtersOpen.value = false
+}
+
 function setGalleryRef(id, el) {
   if (el) galleryRefs[id] = el
 }
@@ -423,7 +431,7 @@ function onCardClick(vehicleId, event) {
           <strong class="font-semibold text-neutral-900">{{ stockTotal.toLocaleString('en-ZA') }}</strong> quality dealerships stock
         </p>
 
-        <form class="mx-auto max-w-[1000px] space-y-4 text-left" @submit.prevent="filtersOpen = false">
+        <form class="mx-auto max-w-[1000px] space-y-4 text-left" @submit.prevent="handleSearchSubmit">
           <!-- Search Row (Inline Pill + CTA on Desktop matching Home Page; Stacked on Mobile) -->
           <div :class="activeDevice === 'mobile' ? '' : 'md:flex md:items-center md:gap-3'">
             <!-- Search Input Pill -->
@@ -481,7 +489,7 @@ function onCardClick(vehicleId, event) {
                     : 'text-white bg-gradient-to-r from-[#0072BC] to-[#2FA6F3] shadow-md hover:opacity-95'
                 "
               >
-                {{ hasActiveFilters ? 'Search' : 'Find Your Next Car' }}
+                {{ hasActiveFilters ? 'Search' : 'Featured Showroom' }}
               </button>
               <button
                 v-if="hasActiveFilters"
@@ -672,7 +680,7 @@ function onCardClick(vehicleId, event) {
               type="submit"
               class="w-full rounded-full py-3.5 px-6 text-sm font-medium text-white bg-gradient-to-r from-[#0072BC] to-[#2FA6F3] shadow-md hover:opacity-95 transition-opacity cursor-pointer"
             >
-              Search
+              Featured Showroom
             </button>
           </div>
         </form>
