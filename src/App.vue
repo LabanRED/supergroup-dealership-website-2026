@@ -231,7 +231,9 @@ onUnmounted(() => {
         >
           <Header :sticky="!isVehicleDetail" :is-showroom="isShowroom" :is-vehicle-detail="isVehicleDetail" />
           <main ref="mainRef" class="flex-1">
-            <component :is="currentPage" />
+            <KeepAlive :include="['ShowroomPage', 'FeaturedShowroomPage']">
+              <component :is="currentPage" />
+            </KeepAlive>
           </main>
           <Footer />
         </div>

@@ -3,8 +3,10 @@ import { vehicles as fallbackVehicles } from '../data/vehicles.js'
 
 const FEED_URL = '/api/conexa/Stock?motorGroupId=89'
 const DIRECT_FEED_URL = 'https://conexa.r-e-d.co.za/api/Stock?motorGroupId=89'
-const CACHE_KEY = 'supergroup_stock_feed_v1'
-const CACHE_TTL_MS = 5 * 60 * 1000
+const IDB_NAME = 'supergroup_stock_cache_db'
+const IDB_STORE = 'feed'
+const IDB_KEY = 'motorGroup89'
+const CACHE_TTL_MS = 15 * 60 * 1000
 
 const UPPERCASE_BRANDS = new Set([
   'BMW',
@@ -229,39 +231,68 @@ function normalizeStockItem(item) {
   }
 }
 
-function readCachedFeed() {
-  if (typeof window === 'undefined') return null
-  try {
-    const raw = window.sessionStorage.getItem(CACHE_KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw)
-    if (!parsed || !Array.isArray(parsed.vehicles) || !parsed.vehicles.length) return null
-    if (Date.now() - parsed.timestamp > CACHE_TTL_MS) return null
-    return parsed
-  } catch {
-    return null
-  }
+function openStockDb() {
+  if (typeof window === 'undefined' || !window.indexedDB) return Promise.resolve(null)
+  return new Promise((resolve) => {
+    try {
+      const req = window.indexedDB.open(IDB_NAME, 1)
+      req.onupgradeneeded = () => {
+        const db = req.result
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE)
+        }
+      }
+      req.onsuccess = () => resolve(req.result)
+      req.onerror = () => resolve(null)
+    } catch {
+      resolve(null)
+    }
+  })
 }
 
-function writeCachedFeed(vehicles, total) {
-  if (typeof window === 'undefined') return
-  try {
-    window.sessionStorage.setItem(
-      CACHE_KEY,
-      JSON.stringify({ timestamp: Date.now(), total, vehicles }),
-    )
-  } catch {
-    // Ignore storage quota errors
-  }
+async function readCachedFeed() {
+  const db = await openStockDb()
+  if (!db) return null
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readonly')
+      const req = tx.objectStore(IDB_STORE).get(IDB_KEY)
+      req.onsuccess = () => {
+        const parsed = req.result
+        if (!parsed || !Array.isArray(parsed.vehicles) || !parsed.vehicles.length) {
+          resolve(null)
+          return
+        }
+        resolve(parsed)
+      }
+      req.onerror = () => resolve(null)
+    } catch {
+      resolve(null)
+    }
+  })
 }
 
-const cached = readCachedFeed()
-const stockVehicles = shallowRef(cached ? cached.vehicles : fallbackVehicles)
-const stockTotal = ref(cached ? cached.total : fallbackVehicles.length)
+async function writeCachedFeed(vehicles, total) {
+  const db = await openStockDb()
+  if (!db) return
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readwrite')
+      tx.objectStore(IDB_STORE).put({ timestamp: Date.now(), total, vehicles }, IDB_KEY)
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => resolve()
+    } catch {
+      resolve()
+    }
+  })
+}
+
+const stockVehicles = shallowRef(fallbackVehicles)
+const stockTotal = ref(fallbackVehicles.length)
 const isLoading = ref(false)
 const feedError = ref(null)
-const hasLoaded = ref(Boolean(cached))
-const usingLiveFeed = ref(Boolean(cached))
+const hasLoaded = ref(false)
+const usingLiveFeed = ref(false)
 let inflightPromise = null
 
 async function loadStockFeed() {
@@ -272,6 +303,22 @@ async function loadStockFeed() {
   feedError.value = null
 
   inflightPromise = (async () => {
+    // 1. Hydrate immediately from IndexedDB cache if available
+    const cached = await readCachedFeed()
+    if (cached) {
+      stockVehicles.value = cached.vehicles
+      stockTotal.value = cached.total
+      usingLiveFeed.value = true
+      const isFresh = Date.now() - cached.timestamp <= CACHE_TTL_MS
+      if (isFresh) {
+        hasLoaded.value = true
+        isLoading.value = false
+        inflightPromise = null
+        return stockVehicles.value
+      }
+    }
+
+    // 2. Fetch live stock (or silently refresh stale cache)
     try {
       let response = await fetch(FEED_URL)
       if (!response.ok) {
@@ -296,7 +343,9 @@ async function loadStockFeed() {
       hasLoaded.value = true
     } catch (err) {
       feedError.value = err instanceof Error ? err.message : 'Unable to load live stock feed'
-      usingLiveFeed.value = false
+      if (!cached) {
+        usingLiveFeed.value = false
+      }
     } finally {
       isLoading.value = false
       inflightPromise = null
