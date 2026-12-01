@@ -205,6 +205,26 @@ function resetFilters() {
     class="mx-auto max-w-[1600px] pt-6 pb-12 space-y-0"
     :class="activeDevice === 'mobile' ? 'px-[10px]' : 'px-[10px] md:px-10'"
   >
+    <!-- Top Bar: Back to Showroom -->
+    <div
+      class="mx-auto mb-4"
+      :class="activeDevice === 'mobile' ? 'max-w-md' : 'max-w-md md:max-w-none'"
+    >
+      <a
+        href="#showroom"
+        class="inline-flex items-center gap-2 text-xs font-medium text-[#0072BC] hover:underline"
+      >
+        <span
+          class="w-7 h-7 rounded-full border border-neutral-400 flex items-center justify-center text-neutral-700"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </span>
+        <span>Back to Showroom</span>
+      </a>
+    </div>
+
     <!-- Featured Showroom Header -->
     <section
       class="!my-0 mx-auto text-center"
