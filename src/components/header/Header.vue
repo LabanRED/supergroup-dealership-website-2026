@@ -7,6 +7,7 @@ import mobileLogo from '../../images/supergroup-dealerships-mobile-logo.webp'
 import desktopLogo from '../../images/supergroup-dealerships-desktop-logo.webp'
 import showroomMobileIcon from '../../images/supergroup-dealerships-showroom-mobile-icon.svg'
 import burgerMenuIcon from '../../images/burger-menu-icon.svg'
+import chargingStationIcon from '../../images/supergroup-dealerships-charging-station-icon.svg'
 
 const { activeDevice, setDevice, isLocal } = useDevicePreview()
 const { wishlistCount } = useWishlist()
@@ -45,7 +46,7 @@ const navItems = [
   { label: 'ABOUT US', href: null },
   { label: 'CAREERS', href: null },
   { label: 'CONTACT US', href: null },
-  { label: 'EXPLORE CHARGING STATION', href: null },
+  { label: 'EXPLORE CHARGING STATION', href: null, isChargingStation: true },
 ]
 
 const deviceModes = [
@@ -197,9 +198,29 @@ function closeMenus() {
           </a>
           <span
             v-else
-            class="text-neutral-300 cursor-default select-none whitespace-nowrap"
+            class="group inline-flex items-center gap-2 text-neutral-300 transition-colors select-none whitespace-nowrap"
+            :class="item.isChargingStation ? 'cursor-pointer hover:text-white' : 'cursor-default'"
           >
-            {{ item.label }}
+            <span>{{ item.label }}</span>
+            <span
+              v-if="item.isChargingStation"
+              class="inline-flex items-center justify-center shrink-0 transition-[filter] duration-200 group-hover:drop-shadow-[0_0_10px_rgba(121,177,44,0.6)]"
+            >
+              <span
+                aria-hidden="true"
+                class="block w-[22px] h-[21px] bg-white transition-colors duration-200 group-hover:bg-[#79B12C]"
+                :style="{
+                  maskImage: `url(${chargingStationIcon})`,
+                  WebkitMaskImage: `url(${chargingStationIcon})`,
+                  maskRepeat: 'no-repeat',
+                  WebkitMaskRepeat: 'no-repeat',
+                  maskSize: 'contain',
+                  WebkitMaskSize: 'contain',
+                  maskPosition: 'center',
+                  WebkitMaskPosition: 'center',
+                }"
+              ></span>
+            </span>
           </span>
         </template>
       </nav>
