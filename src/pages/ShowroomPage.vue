@@ -1257,7 +1257,7 @@ function onCardClick(vehicleId, event) {
           </div>
 
           <!-- 3-Icon Spec Row -->
-          <div class="flex items-center justify-between gap-2 py-2 text-[11px] @[350px]:text-xs text-neutral-700 mb-3">
+          <div class="flex items-center justify-between gap-2 py-2 text-[11px] @[350px]:text-xs text-neutral-700 mb-5">
             <div class="flex items-center gap-1 min-w-0">
               <img :src="mileageIcon" alt="" class="w-4 h-4 shrink-0" />
               <span class="truncate">{{ vehicle.mileage }}</span>
@@ -1270,14 +1270,6 @@ function onCardClick(vehicleId, event) {
               <img :src="transmissionIcon" alt="" class="w-4 h-4 shrink-0" />
               <span>{{ vehicle.transmission }}</span>
             </div>
-          </div>
-
-          <!-- Dealer Location -->
-          <div class="flex items-center justify-start gap-1.5 text-xs text-neutral-700 mb-5">
-            <svg class="w-4 h-4 text-[#0072BC] fill-current shrink-0" viewBox="0 0 24 24">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z" />
-            </svg>
-            <span>{{ vehicle.dealer }}</span>
           </div>
 
           <!-- Action Buttons -->
