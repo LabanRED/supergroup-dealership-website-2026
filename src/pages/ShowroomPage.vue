@@ -1068,13 +1068,6 @@ function onCardClick(vehicleId, event) {
           <span class="font-medium text-[#0072BC]">
             {{ showingRangeLabel }}
           </span>
-          <span
-            v-if="isLoading"
-            class="inline-flex items-center gap-1.5 text-[11px] text-neutral-500"
-          >
-            <span class="w-2 h-2 rounded-full bg-[#2FA6F3] animate-pulse"></span>
-            Loading live stock...
-          </span>
         </div>
 
         <label class="ml-auto inline-flex items-center justify-end gap-1.5 cursor-pointer shrink-0 text-right">
