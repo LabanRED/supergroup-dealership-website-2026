@@ -311,10 +311,10 @@ function submitSearch() {
 
             <select
               v-model="selectedMaxMileage"
-              aria-label="Max mileage"
+              aria-label="Mileage"
               class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
             >
-              <option value="">Max mileage</option>
+              <option value="">Mileage</option>
               <option v-for="m in mileageOptions" :key="m.value" :value="m.value">{{ m.label }}</option>
             </select>
 

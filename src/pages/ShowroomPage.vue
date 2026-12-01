@@ -620,6 +620,15 @@ function onCardClick(vehicleId, event) {
                   </select>
 
                   <select
+                    v-model="selectedMaxMileage"
+                    aria-label="Mileage"
+                    class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
+                  >
+                    <option value="">Mileage</option>
+                    <option v-for="m in mileageOptions" :key="m.value" :value="m.value">{{ m.label }}</option>
+                  </select>
+
+                  <select
                     v-model="sortBy"
                     aria-label="Sort By"
                     class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
@@ -943,7 +952,7 @@ function onCardClick(vehicleId, event) {
             <div v-if="openSidebarGroups.mileage" class="mt-3">
               <select
                 v-model="selectedMaxMileage"
-                aria-label="Sidebar Max Mileage"
+                aria-label="Sidebar Mileage"
                 class="w-full rounded-xl border border-neutral-200 bg-neutral-50/70 px-3 py-2 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
               >
                 <option value="">Any Mileage</option>
