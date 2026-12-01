@@ -37,7 +37,7 @@ const mobileMenuOpen = ref(false)
 
 const navItems = [
   { label: 'OUR DEALERS', href: null },
-  { label: 'NEW', href: null },
+  { label: 'NEW', href: '#showroom?condition=New' },
   { label: 'SHOWROOM', href: '#showroom' },
   { label: 'FLEET', href: null },
   { label: 'SELL', href: null },

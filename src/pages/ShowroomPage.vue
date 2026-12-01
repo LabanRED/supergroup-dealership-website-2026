@@ -159,7 +159,9 @@ watch(selectedMake, () => {
 
 function applyFiltersFromHash() {
   if (typeof window === 'undefined') return
-  const [, queryString = ''] = window.location.hash.split('?')
+  const hash = window.location.hash
+  if (!hash.startsWith('#showroom')) return
+  const [, queryString = ''] = hash.split('?')
   if (!queryString) return
   const params = new URLSearchParams(queryString)
   if (params.has('query')) query.value = params.get('query') || ''
