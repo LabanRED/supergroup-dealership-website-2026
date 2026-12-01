@@ -7,6 +7,7 @@ import fuelIcon from '../../images/supergroup-dealerships-fuel-type-icon.svg'
 import transmissionIcon from '../../images/supergroup-dealerships-transmission-icon.svg'
 import hybridHevIcon from '../../images/hybrid-hev-icon.svg'
 import electricIcon from '../../images/electric-icon.svg'
+import chevronGalleryIcon from '../../images/chevron-cart-gallery-indicator.svg'
 import VehicleBadges from './VehicleBadges.vue'
 
 const props = defineProps({
@@ -35,6 +36,13 @@ function scrollVehicleImage(idx) {
     left: idx * track.clientWidth,
     behavior: 'smooth',
   })
+}
+
+function stepVehicleImage(delta) {
+  const total = Math.min(props.vehicle.images.length, 12)
+  if (total <= 1) return
+  const next = (activeImage.value + delta + total) % total
+  scrollVehicleImage(next)
 }
 
 let cardPointerDown = { x: 0, y: 0 }
@@ -83,6 +91,26 @@ function onCardClick(event) {
         :condition="vehicle.condition"
         :fuel-type="vehicle.fuelType"
       />
+
+      <button
+        v-if="vehicle.images.length > 1"
+        type="button"
+        aria-label="Previous photo"
+        class="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+        @click.stop="stepVehicleImage(-1)"
+      >
+        <img :src="chevronGalleryIcon" alt="" class="w-[21px] h-[20px] select-none" draggable="false" />
+      </button>
+
+      <button
+        v-if="vehicle.images.length > 1"
+        type="button"
+        aria-label="Next photo"
+        class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+        @click.stop="stepVehicleImage(1)"
+      >
+        <img :src="chevronGalleryIcon" alt="" class="w-[21px] h-[20px] rotate-180 select-none" draggable="false" />
+      </button>
 
       <button
         type="button"

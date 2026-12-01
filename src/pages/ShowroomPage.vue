@@ -10,6 +10,7 @@ import fuelIcon from '../images/supergroup-dealerships-fuel-type-icon.svg'
 import transmissionIcon from '../images/supergroup-dealerships-transmission-icon.svg'
 import hybridHevIcon from '../images/hybrid-hev-icon.svg'
 import electricIcon from '../images/electric-icon.svg'
+import chevronGalleryIcon from '../images/chevron-cart-gallery-indicator.svg'
 import { useStockFeed } from '../composables/useStockFeed.js'
 import FinanceCalculator from '../components/vehicle/FinanceCalculator.vue'
 import VehicleEnquire from '../components/vehicle/VehicleEnquire.vue'
@@ -363,6 +364,14 @@ function scrollVehicleImage(vehicleId, idx) {
     ...activeImageByVehicle.value,
     [vehicleId]: idx,
   }
+}
+
+function stepVehicleImage(vehicle, delta) {
+  const total = Math.min(vehicle.images.length, 12)
+  if (total <= 1) return
+  const current = activeImageByVehicle.value[vehicle.id] || 0
+  const next = (current + delta + total) % total
+  scrollVehicleImage(vehicle.id, next)
 }
 
 let cardPointerDown = { x: 0, y: 0 }
@@ -1121,6 +1130,26 @@ function onCardClick(vehicleId, event) {
             :condition="vehicle.condition"
             :fuel-type="vehicle.fuelType"
           />
+
+          <button
+            v-if="vehicle.images.length > 1"
+            type="button"
+            aria-label="Previous photo"
+            class="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+            @click.stop="stepVehicleImage(vehicle, -1)"
+          >
+            <img :src="chevronGalleryIcon" alt="" class="w-[21px] h-[20px] select-none" draggable="false" />
+          </button>
+
+          <button
+            v-if="vehicle.images.length > 1"
+            type="button"
+            aria-label="Next photo"
+            class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+            @click.stop="stepVehicleImage(vehicle, 1)"
+          >
+            <img :src="chevronGalleryIcon" alt="" class="w-[21px] h-[20px] rotate-180 select-none" draggable="false" />
+          </button>
 
           <button
             type="button"
