@@ -21,7 +21,7 @@ const conditionClasses = {
 
 const fuelClasses = {
   Hybrid: 'bg-[#348E38] text-white',
-  Electric: 'bg-[#0072BC] text-white',
+  Electric: 'bg-[#35A295] text-white',
 }
 </script>
 
