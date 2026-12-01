@@ -16,8 +16,8 @@ const { activeDevice } = useDevicePreview()
       class="relative overflow-hidden bg-[#000A31] text-white flex flex-col items-center justify-start text-center rounded-none"
       :class="
         activeDevice === 'mobile'
-          ? 'px-6 pt-8 pb-[126px]'
-          : 'px-6 pt-8 pb-[126px] md:min-h-[500px] md:px-14 md:pt-[50px] md:pb-24'
+          ? 'px-6 pt-12 pb-[126px]'
+          : 'px-6 pt-12 pb-[126px] md:min-h-[500px] md:px-14 md:pt-[86px] md:pb-24'
       "
     >
       <!-- Mobile Background Video (Crossfade Loop) -->
@@ -67,95 +67,86 @@ const { activeDevice } = useDevicePreview()
 
       <!-- Hero Copy (fades in from small to big) -->
       <div class="relative z-10 flex flex-col items-center hero-copy-reveal">
-        <p
-          class="tracking-wide mb-2 text-white"
-          :class="
-            activeDevice === 'mobile'
-              ? 'hero-welcome-mobile'
-              : 'hero-welcome-mobile md:font-poppins md:font-normal md:uppercase md:!text-[36px] md:leading-[1.2] md:tracking-[0.04em] md:mb-1'
-          "
-        >
-          Welcome to
-        </p>
+        <div class="inline-flex flex-col items-end">
+          <div class="relative inline-block">
+            <h1
+              class="relative z-10 font-poppins font-semibold bg-clip-text text-transparent select-none pb-2 text-[56px] leading-[54px]"
+              :class="
+                activeDevice === 'mobile'
+                  ? ''
+                  : 'md:text-[92px] md:leading-[96px] md:pb-2'
+              "
+              style="
+                background-image: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.88) 48%, rgba(255, 255, 255, 0.25) 100%);
+              "
+            >
+              supergroup
+            </h1>
 
-        <div class="relative inline-block">
-          <h1
-            class="relative z-10 font-poppins font-semibold bg-clip-text text-transparent select-none pb-2 text-[56px] leading-[54px]"
+            <!-- Sunflare shine on top-right of the letter "p" in "supergroup" -->
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute top-[12px] -right-[1px] z-20 w-0 h-0 flex items-center justify-center"
+              :class="activeDevice === 'mobile' ? '' : 'md:top-[22px] md:-right-[2px]'"
+            >
+              <div class="w-24 h-24 shrink-0 flex items-center justify-center sunflare-shine">
+              <!-- Outer atmospheric halo -->
+              <span
+                class="absolute inset-0 rounded-full"
+                style="
+                  background: radial-gradient(
+                    circle,
+                    rgba(255, 255, 255, 0.9) 0%,
+                    rgba(165, 226, 255, 0.55) 24%,
+                    rgba(47, 166, 243, 0.22) 48%,
+                    transparent 72%
+                  );
+                  filter: blur(3px);
+                "
+              ></span>
+              <!-- Horizontal anamorphic flare streak -->
+              <span
+                class="absolute w-28 h-[2px]"
+                style="
+                  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.95) 50%, transparent 100%);
+                  filter: blur(0.5px);
+                "
+              ></span>
+              <!-- Vertical flare ray -->
+              <span
+                class="absolute h-16 w-[1.5px]"
+                style="
+                  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.85) 50%, transparent 100%);
+                  filter: blur(0.5px);
+                "
+              ></span>
+              <!-- Diagonal flare ray -->
+              <span
+                class="absolute w-14 h-[1px] rotate-45"
+                style="
+                  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.75) 50%, transparent 100%);
+                "
+              ></span>
+              <!-- Bright sunflare core -->
+              <span
+                class="relative w-2 h-2 rounded-full bg-white/80"
+                style="box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.65), 0 0 20px 6px rgba(125, 211, 252, 0.45);"
+              ></span>
+              </div>
+            </div>
+          </div>
+
+          <p
+            class="font-poppins font-light -mt-1 text-[24px] leading-[1.2] text-white"
             :class="
               activeDevice === 'mobile'
                 ? ''
-                : 'md:text-[92px] md:leading-[96px] md:pb-2'
-            "
-            style="
-              background-image: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.88) 48%, rgba(255, 255, 255, 0.25) 100%);
+                : 'md:text-[36px] md:leading-[1.15] md:-mt-2'
             "
           >
-            Supergroup
-          </h1>
-
-          <!-- Sunflare shine on top-right of the letter "p" in "Supergroup" -->
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute top-[12px] -right-[1px] z-20 w-0 h-0 flex items-center justify-center"
-            :class="activeDevice === 'mobile' ? '' : 'md:top-[22px] md:-right-[2px]'"
-          >
-            <div class="w-24 h-24 shrink-0 flex items-center justify-center sunflare-shine">
-            <!-- Outer atmospheric halo -->
-            <span
-              class="absolute inset-0 rounded-full"
-              style="
-                background: radial-gradient(
-                  circle,
-                  rgba(255, 255, 255, 0.9) 0%,
-                  rgba(165, 226, 255, 0.55) 24%,
-                  rgba(47, 166, 243, 0.22) 48%,
-                  transparent 72%
-                );
-                filter: blur(3px);
-              "
-            ></span>
-            <!-- Horizontal anamorphic flare streak -->
-            <span
-              class="absolute w-28 h-[2px]"
-              style="
-                background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.95) 50%, transparent 100%);
-                filter: blur(0.5px);
-              "
-            ></span>
-            <!-- Vertical flare ray -->
-            <span
-              class="absolute h-16 w-[1.5px]"
-              style="
-                background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.85) 50%, transparent 100%);
-                filter: blur(0.5px);
-              "
-            ></span>
-            <!-- Diagonal flare ray -->
-            <span
-              class="absolute w-14 h-[1px] rotate-45"
-              style="
-                background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.75) 50%, transparent 100%);
-              "
-            ></span>
-            <!-- Bright sunflare core -->
-            <span
-              class="relative w-2 h-2 rounded-full bg-white/80"
-              style="box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.65), 0 0 20px 6px rgba(125, 211, 252, 0.45);"
-            ></span>
-            </div>
-          </div>
+            dealerships
+          </p>
         </div>
-
-        <p
-          class="font-poppins font-light mt-1 text-[24px] leading-[1.25] text-white"
-          :class="
-            activeDevice === 'mobile'
-              ? ''
-              : 'md:text-[36px] md:leading-[1.2] md:mt-0'
-          "
-        >
-          Dealerships
-        </p>
       </div>
 
       <!-- Desktop Search & Filter Slot (50px below Hero Copy) -->

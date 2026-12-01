@@ -121,6 +121,11 @@ function resetFilters() {
 }
 
 function submitSearch() {
+  if (!hasSearchCriteria.value) {
+    window.location.hash = '#featured-showroom'
+    return
+  }
+
   const payload = {
     query: query.value.trim(),
     make: selectedMake.value,
@@ -178,7 +183,7 @@ function submitSearch() {
               type="search"
               :readonly="!filtersOpen"
               :inputmode="filtersOpen ? 'search' : 'none'"
-              placeholder="Type to start searching..."
+              placeholder="Click to start searching."
               aria-label="Search vehicles"
               class="flex-1 min-w-0 bg-transparent text-sm text-neutral-800 placeholder:text-neutral-500 focus:outline-none"
               @click="handleSearchInputClick"
@@ -216,7 +221,7 @@ function submitSearch() {
             type="submit"
             class="shrink-0 h-[52px] rounded-full px-7 text-sm font-medium text-white bg-gradient-to-r from-[#0072BC] to-[#2FA6F3] shadow-md hover:opacity-95 transition-opacity cursor-pointer whitespace-nowrap"
           >
-            {{ hasSearchCriteria ? 'Search' : 'Find Your Next Car' }}
+            {{ hasSearchCriteria ? 'Search' : 'Featured Showroom' }}
           </button>
         </div>
 
@@ -346,7 +351,7 @@ function submitSearch() {
           type="submit"
           class="mt-4 w-full rounded-full py-3.5 px-6 text-sm font-medium text-white bg-gradient-to-r from-[#0072BC] to-[#2FA6F3] shadow-md hover:opacity-95 transition-opacity cursor-pointer"
         >
-          {{ hasSearchCriteria ? 'Search' : 'Find Your Next Car' }}
+          {{ hasSearchCriteria ? 'Search' : 'Featured Showroom' }}
         </button>
       </form>
     </div>

@@ -6,6 +6,7 @@ import Header from './components/header/Header.vue'
 import Footer from './components/footer/Footer.vue'
 import HomePage from './pages/HomePage.vue'
 import ShowroomPage from './pages/ShowroomPage.vue'
+import FeaturedShowroomPage from './pages/FeaturedShowroomPage.vue'
 import VehicleDetailPage from './pages/VehicleDetailPage.vue'
 import FinancePage from './pages/FinancePage.vue'
 import WishlistPage from './pages/WishlistPage.vue'
@@ -25,6 +26,7 @@ const previewModes = [
 
 const pageMap = {
   '#showroom': ShowroomPage,
+  '#featured-showroom': FeaturedShowroomPage,
   '#vehicle-detail': VehicleDetailPage,
   '#wishlist': WishlistPage,
   '#finance': FinancePage,
@@ -48,7 +50,10 @@ const currentPage = computed(() => {
 })
 
 const isVehicleDetail = computed(() => currentHash.value.split('?')[0] === '#vehicle-detail')
-const isShowroom = computed(() => currentHash.value.split('?')[0] === '#showroom')
+const isShowroom = computed(() => {
+  const base = currentHash.value.split('?')[0]
+  return base === '#showroom' || base === '#featured-showroom'
+})
 
 function formatStatusTime() {
   const now = new Date()
