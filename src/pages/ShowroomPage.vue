@@ -113,7 +113,6 @@ const selectedMaxMileage = ref('')
 const selectedCondition = ref('')
 const selectedTransmission = ref('')
 const selectedFuel = ref('')
-const selectedBodyType = ref('')
 
 const modelsByMake = computed(() => {
   const map = {}
@@ -170,10 +169,6 @@ const years = computed(() => {
 const conditions = ['New', 'Demo', 'Used']
 const transmissions = ['Automatic', 'Manual']
 const fuelTypes = ['Petrol', 'Diesel', 'Hybrid', 'Electric']
-const bodyTypes = computed(() => {
-  const set = new Set(stockVehicles.value.map((v) => v.bodyType).filter(Boolean))
-  return Array.from(set).sort((a, b) => a.localeCompare(b))
-})
 const minPriceOptions = [
   { label: 'R 150,000', value: 150000 },
   { label: 'R 250,000', value: 250000 },
@@ -204,7 +199,6 @@ const openSidebarGroups = ref({
   mileage: false,
   transmission: false,
   fuel: false,
-  bodyType: false,
 })
 
 function toggleSidebarGroup(key) {
@@ -229,7 +223,6 @@ const filteredVehicles = computed(() => {
     if (selectedCondition.value && v.condition !== selectedCondition.value) return false
     if (selectedTransmission.value && v.transmission !== selectedTransmission.value) return false
     if (selectedFuel.value && v.fuelType !== selectedFuel.value) return false
-    if (selectedBodyType.value && v.bodyType !== selectedBodyType.value) return false
     if (q && !`${v.name} ${v.trim} ${v.dealer} ${v.fuelType} ${v.bodyType}`.toLowerCase().includes(q)) return false
     return true
   })
@@ -294,7 +287,6 @@ watch(
     selectedCondition,
     selectedTransmission,
     selectedFuel,
-    selectedBodyType,
     sortBy,
     stockVehicles,
   ],
@@ -315,7 +307,6 @@ const activeFilterCount = computed(() => {
     selectedCondition.value,
     selectedTransmission.value,
     selectedFuel.value,
-    selectedBodyType.value,
   ].filter(Boolean).length
 })
 
@@ -339,7 +330,6 @@ function resetFilters() {
   selectedCondition.value = ''
   selectedTransmission.value = ''
   selectedFuel.value = ''
-  selectedBodyType.value = ''
   sortBy.value = 'price-asc'
   if (typeof window !== 'undefined' && window.location.hash.startsWith('#showroom?')) {
     window.history.replaceState(null, '', '#showroom')
@@ -618,15 +608,6 @@ function onCardClick(vehicleId, event) {
                   >
                     <option value="">Fuel Type</option>
                     <option v-for="fuel in fuelTypes" :key="fuel" :value="fuel">{{ fuel }}</option>
-                  </select>
-
-                  <select
-                    v-model="selectedBodyType"
-                    aria-label="Body Type"
-                    class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
-                  >
-                    <option value="">Body Type</option>
-                    <option v-for="body in bodyTypes" :key="body" :value="body">{{ body }}</option>
                   </select>
 
                   <select
@@ -1039,40 +1020,6 @@ function onCardClick(vehicleId, event) {
               >
                 {{ fuel }}
               </button>
-            </div>
-          </div>
-
-          <!-- Body Type -->
-          <div class="py-3">
-            <button
-              type="button"
-              class="w-full flex items-center justify-between text-xs font-medium text-[#004A87] cursor-pointer"
-              @click="toggleSidebarGroup('bodyType')"
-            >
-              <span class="inline-flex items-center gap-1.5">
-                <span>Body Type</span>
-                <span v-if="selectedBodyType" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
-              </span>
-              <svg
-                class="w-4 h-4 text-[#0072BC] transition-transform duration-200"
-                :class="{ 'rotate-180': openSidebarGroups.bodyType }"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
-              </svg>
-            </button>
-            <div v-if="openSidebarGroups.bodyType" class="mt-3">
-              <select
-                v-model="selectedBodyType"
-                aria-label="Sidebar Body Type"
-                class="w-full rounded-xl border border-neutral-200 bg-neutral-50/70 px-3 py-2 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
-              >
-                <option value="">All Body Types</option>
-                <option v-for="body in bodyTypes" :key="body" :value="body">{{ body }}</option>
-              </select>
             </div>
           </div>
         </div>
