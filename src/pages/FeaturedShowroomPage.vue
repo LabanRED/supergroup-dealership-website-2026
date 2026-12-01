@@ -12,15 +12,23 @@ const { stockVehicles, isLoading } = useStockFeed()
 const query = ref('')
 const selectedMake = ref('')
 const selectedModel = ref('')
-const selectedCondition = ref('')
+const selectedConditions = ref([])
 const selectedMinPrice = ref('')
 const selectedMaxPrice = ref('')
 const selectedMinYear = ref('')
 const selectedMaxYear = ref('')
 const selectedMaxMileage = ref('')
-const selectedTransmission = ref('')
-const selectedFuel = ref('')
+const selectedTransmissions = ref([])
+const selectedFuels = ref([])
 const sortBy = ref('price-asc')
+
+function toggleSelection(listRef, value) {
+  if (listRef.value.includes(value)) {
+    listRef.value = listRef.value.filter((item) => item !== value)
+  } else {
+    listRef.value = [...listRef.value, value]
+  }
+}
 
 const sortOptions = [
   { value: 'price-asc', label: 'Price - Low to High' },
@@ -131,9 +139,9 @@ const filteredFeaturedVehicles = computed(() => {
     if (selectedMinPrice.value && v.priceValue < Number(selectedMinPrice.value)) return false
     if (selectedMaxPrice.value && v.priceValue > Number(selectedMaxPrice.value)) return false
     if (selectedMaxMileage.value && v.mileageValue > Number(selectedMaxMileage.value)) return false
-    if (selectedCondition.value && v.condition !== selectedCondition.value) return false
-    if (selectedTransmission.value && v.transmission !== selectedTransmission.value) return false
-    if (selectedFuel.value && v.fuelType !== selectedFuel.value) return false
+    if (selectedConditions.value.length && !selectedConditions.value.includes(v.condition)) return false
+    if (selectedTransmissions.value.length && !selectedTransmissions.value.includes(v.transmission)) return false
+    if (selectedFuels.value.length && !selectedFuels.value.includes(v.fuelType)) return false
     if (q && !`${v.name} ${v.trim} ${v.fuelType} ${v.bodyType}`.toLowerCase().includes(q)) return false
     return true
   })
@@ -151,19 +159,21 @@ const filteredFeaturedVehicles = computed(() => {
 })
 
 const activeFilterCount = computed(() => {
-  return [
-    query.value.trim(),
-    selectedMake.value,
-    selectedModel.value,
-    selectedCondition.value,
-    selectedMinPrice.value,
-    selectedMaxPrice.value,
-    selectedMinYear.value,
-    selectedMaxYear.value,
-    selectedMaxMileage.value,
-    selectedTransmission.value,
-    selectedFuel.value,
-  ].filter(Boolean).length
+  return (
+    [
+      query.value.trim(),
+      selectedMake.value,
+      selectedModel.value,
+      selectedMinPrice.value,
+      selectedMaxPrice.value,
+      selectedMinYear.value,
+      selectedMaxYear.value,
+      selectedMaxMileage.value,
+    ].filter(Boolean).length +
+    selectedConditions.value.length +
+    selectedTransmissions.value.length +
+    selectedFuels.value.length
+  )
 })
 
 const resultsSectionRef = ref(null)
@@ -176,14 +186,14 @@ function resetFilters() {
   query.value = ''
   selectedMake.value = ''
   selectedModel.value = ''
-  selectedCondition.value = ''
+  selectedConditions.value = []
   selectedMinPrice.value = ''
   selectedMaxPrice.value = ''
   selectedMinYear.value = ''
   selectedMaxYear.value = ''
   selectedMaxMileage.value = ''
-  selectedTransmission.value = ''
-  selectedFuel.value = ''
+  selectedTransmissions.value = []
+  selectedFuels.value = []
   sortBy.value = 'price-asc'
 }
 </script>
@@ -318,7 +328,7 @@ function resetFilters() {
             >
               <span class="inline-flex items-center gap-1.5">
                 <span>Vehicle Type</span>
-                <span v-if="selectedCondition" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
+                <span v-if="selectedConditions.length" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
               </span>
               <svg
                 class="w-4 h-4 text-[#0072BC] transition-transform duration-200"
@@ -338,11 +348,11 @@ function resetFilters() {
                 type="button"
                 class="rounded-full px-3 py-1 text-xs font-medium border transition-colors cursor-pointer"
                 :class="
-                  selectedCondition === cond
+                  selectedConditions.includes(cond)
                     ? 'bg-[#0072BC] border-[#0072BC] text-white'
                     : 'bg-white border-neutral-200 text-neutral-700 hover:border-[#0072BC]'
                 "
-                @click="selectedCondition = selectedCondition === cond ? '' : cond"
+                @click="toggleSelection(selectedConditions, cond)"
               >
                 {{ cond }}
               </button>
@@ -476,7 +486,7 @@ function resetFilters() {
             >
               <span class="inline-flex items-center gap-1.5">
                 <span>Transmission</span>
-                <span v-if="selectedTransmission" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
+                <span v-if="selectedTransmissions.length" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
               </span>
               <svg
                 class="w-4 h-4 text-[#0072BC] transition-transform duration-200"
@@ -496,11 +506,11 @@ function resetFilters() {
                 type="button"
                 class="rounded-full px-3 py-1 text-xs font-medium border transition-colors cursor-pointer"
                 :class="
-                  selectedTransmission === trans
+                  selectedTransmissions.includes(trans)
                     ? 'bg-[#0072BC] border-[#0072BC] text-white'
                     : 'bg-white border-neutral-200 text-neutral-700 hover:border-[#0072BC]'
                 "
-                @click="selectedTransmission = selectedTransmission === trans ? '' : trans"
+                @click="toggleSelection(selectedTransmissions, trans)"
               >
                 {{ trans }}
               </button>
@@ -516,7 +526,7 @@ function resetFilters() {
             >
               <span class="inline-flex items-center gap-1.5">
                 <span>Fuel Type</span>
-                <span v-if="selectedFuel" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
+                <span v-if="selectedFuels.length" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
               </span>
               <svg
                 class="w-4 h-4 text-[#0072BC] transition-transform duration-200"
@@ -536,11 +546,11 @@ function resetFilters() {
                 type="button"
                 class="rounded-full px-3 py-1 text-xs font-medium border transition-colors cursor-pointer"
                 :class="
-                  selectedFuel === fuel
+                  selectedFuels.includes(fuel)
                     ? 'bg-[#0072BC] border-[#0072BC] text-white'
                     : 'bg-white border-neutral-200 text-neutral-700 hover:border-[#0072BC]'
                 "
-                @click="selectedFuel = selectedFuel === fuel ? '' : fuel"
+                @click="toggleSelection(selectedFuels, fuel)"
               >
                 {{ fuel }}
               </button>

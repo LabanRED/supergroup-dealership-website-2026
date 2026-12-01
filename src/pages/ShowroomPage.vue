@@ -111,9 +111,17 @@ const selectedMaxYear = ref('')
 const selectedMinPrice = ref('')
 const selectedMaxPrice = ref('')
 const selectedMaxMileage = ref('')
-const selectedCondition = ref('')
-const selectedTransmission = ref('')
-const selectedFuel = ref('')
+const selectedConditions = ref([])
+const selectedTransmissions = ref([])
+const selectedFuels = ref([])
+
+function toggleSelection(listRef, value) {
+  if (listRef.value.includes(value)) {
+    listRef.value = listRef.value.filter((item) => item !== value)
+  } else {
+    listRef.value = [...listRef.value, value]
+  }
+}
 
 const modelsByMake = computed(() => {
   const map = {}
@@ -155,9 +163,18 @@ function applyFiltersFromHash() {
   if (params.has('query')) query.value = params.get('query') || ''
   if (params.has('make')) selectedMake.value = params.get('make') || ''
   if (params.has('model')) selectedModel.value = params.get('model') || ''
-  if (params.has('condition')) selectedCondition.value = params.get('condition') || ''
-  if (params.has('transmission')) selectedTransmission.value = params.get('transmission') || ''
-  if (params.has('fuelType')) selectedFuel.value = params.get('fuelType') || ''
+  if (params.has('condition')) {
+    const val = params.get('condition') || ''
+    selectedConditions.value = val ? val.split(',').filter(Boolean) : []
+  }
+  if (params.has('transmission')) {
+    const val = params.get('transmission') || ''
+    selectedTransmissions.value = val ? val.split(',').filter(Boolean) : []
+  }
+  if (params.has('fuelType')) {
+    const val = params.get('fuelType') || ''
+    selectedFuels.value = val ? val.split(',').filter(Boolean) : []
+  }
   if (params.has('maxMileage')) selectedMaxMileage.value = params.get('maxMileage') || ''
   if (params.has('minPrice')) selectedMinPrice.value = params.get('minPrice') || ''
   if (params.has('maxPrice')) selectedMaxPrice.value = params.get('maxPrice') || ''
@@ -221,9 +238,9 @@ const filteredVehicles = computed(() => {
     if (selectedMinPrice.value && v.priceValue < Number(selectedMinPrice.value)) return false
     if (selectedMaxPrice.value && v.priceValue > Number(selectedMaxPrice.value)) return false
     if (selectedMaxMileage.value && v.mileageValue > Number(selectedMaxMileage.value)) return false
-    if (selectedCondition.value && v.condition !== selectedCondition.value) return false
-    if (selectedTransmission.value && v.transmission !== selectedTransmission.value) return false
-    if (selectedFuel.value && v.fuelType !== selectedFuel.value) return false
+    if (selectedConditions.value.length && !selectedConditions.value.includes(v.condition)) return false
+    if (selectedTransmissions.value.length && !selectedTransmissions.value.includes(v.transmission)) return false
+    if (selectedFuels.value.length && !selectedFuels.value.includes(v.fuelType)) return false
     if (q && !`${v.name} ${v.trim} ${v.dealer} ${v.fuelType} ${v.bodyType}`.toLowerCase().includes(q)) return false
     return true
   })
@@ -285,9 +302,9 @@ watch(
     selectedMinPrice,
     selectedMaxPrice,
     selectedMaxMileage,
-    selectedCondition,
-    selectedTransmission,
-    selectedFuel,
+    selectedConditions,
+    selectedTransmissions,
+    selectedFuels,
     sortBy,
     stockVehicles,
   ],
@@ -297,18 +314,20 @@ watch(
 )
 
 const activeFilterCount = computed(() => {
-  return [
-    selectedMake.value,
-    selectedModel.value,
-    selectedMinYear.value,
-    selectedMaxYear.value,
-    selectedMinPrice.value,
-    selectedMaxPrice.value,
-    selectedMaxMileage.value,
-    selectedCondition.value,
-    selectedTransmission.value,
-    selectedFuel.value,
-  ].filter(Boolean).length
+  return (
+    [
+      selectedMake.value,
+      selectedModel.value,
+      selectedMinYear.value,
+      selectedMaxYear.value,
+      selectedMinPrice.value,
+      selectedMaxPrice.value,
+      selectedMaxMileage.value,
+    ].filter(Boolean).length +
+    selectedConditions.value.length +
+    selectedTransmissions.value.length +
+    selectedFuels.value.length
+  )
 })
 
 const hasActiveFilters = computed(() => {
@@ -328,9 +347,9 @@ function resetFilters() {
   selectedMinPrice.value = ''
   selectedMaxPrice.value = ''
   selectedMaxMileage.value = ''
-  selectedCondition.value = ''
-  selectedTransmission.value = ''
-  selectedFuel.value = ''
+  selectedConditions.value = []
+  selectedTransmissions.value = []
+  selectedFuels.value = []
   sortBy.value = 'price-asc'
   if (typeof window !== 'undefined' && window.location.hash.startsWith('#showroom?')) {
     window.history.replaceState(null, '', '#showroom')
@@ -601,27 +620,30 @@ function onCardClick(vehicleId, event) {
                   </select>
 
                   <select
-                    v-model="selectedCondition"
+                    :value="selectedConditions[0] || ''"
                     aria-label="Vehicle Type"
                     class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
+                    @change="selectedConditions = $event.target.value ? [$event.target.value] : []"
                   >
                     <option value="">Vehicle Type</option>
                     <option v-for="cond in conditions" :key="cond" :value="cond">{{ cond }}</option>
                   </select>
 
                   <select
-                    v-model="selectedTransmission"
+                    :value="selectedTransmissions[0] || ''"
                     aria-label="Transmission"
                     class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
+                    @change="selectedTransmissions = $event.target.value ? [$event.target.value] : []"
                   >
                     <option value="">Transmission</option>
                     <option v-for="trans in transmissions" :key="trans" :value="trans">{{ trans }}</option>
                   </select>
 
                   <select
-                    v-model="selectedFuel"
+                    :value="selectedFuels[0] || ''"
                     aria-label="Fuel Type"
                     class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
+                    @change="selectedFuels = $event.target.value ? [$event.target.value] : []"
                   >
                     <option value="">Fuel Type</option>
                     <option v-for="fuel in fuelTypes" :key="fuel" :value="fuel">{{ fuel }}</option>
@@ -820,7 +842,7 @@ function onCardClick(vehicleId, event) {
             >
               <span class="inline-flex items-center gap-1.5">
                 <span>Vehicle Type</span>
-                <span v-if="selectedCondition" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
+                <span v-if="selectedConditions.length" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
               </span>
               <svg
                 class="w-4 h-4 text-[#0072BC] transition-transform duration-200"
@@ -840,11 +862,11 @@ function onCardClick(vehicleId, event) {
                 type="button"
                 class="rounded-full px-3 py-1 text-xs font-medium border transition-colors cursor-pointer"
                 :class="
-                  selectedCondition === cond
+                  selectedConditions.includes(cond)
                     ? 'bg-[#0072BC] border-[#0072BC] text-white'
                     : 'bg-white border-neutral-200 text-neutral-700 hover:border-[#0072BC]'
                 "
-                @click="selectedCondition = selectedCondition === cond ? '' : cond"
+                @click="toggleSelection(selectedConditions, cond)"
               >
                 {{ cond }}
               </button>
@@ -978,7 +1000,7 @@ function onCardClick(vehicleId, event) {
             >
               <span class="inline-flex items-center gap-1.5">
                 <span>Transmission</span>
-                <span v-if="selectedTransmission" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
+                <span v-if="selectedTransmissions.length" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
               </span>
               <svg
                 class="w-4 h-4 text-[#0072BC] transition-transform duration-200"
@@ -998,11 +1020,11 @@ function onCardClick(vehicleId, event) {
                 type="button"
                 class="rounded-full px-3 py-1 text-xs font-medium border transition-colors cursor-pointer"
                 :class="
-                  selectedTransmission === trans
+                  selectedTransmissions.includes(trans)
                     ? 'bg-[#0072BC] border-[#0072BC] text-white'
                     : 'bg-white border-neutral-200 text-neutral-700 hover:border-[#0072BC]'
                 "
-                @click="selectedTransmission = selectedTransmission === trans ? '' : trans"
+                @click="toggleSelection(selectedTransmissions, trans)"
               >
                 {{ trans }}
               </button>
@@ -1018,7 +1040,7 @@ function onCardClick(vehicleId, event) {
             >
               <span class="inline-flex items-center gap-1.5">
                 <span>Fuel Type</span>
-                <span v-if="selectedFuel" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
+                <span v-if="selectedFuels.length" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
               </span>
               <svg
                 class="w-4 h-4 text-[#0072BC] transition-transform duration-200"
@@ -1038,11 +1060,11 @@ function onCardClick(vehicleId, event) {
                 type="button"
                 class="rounded-full px-3 py-1 text-xs font-medium border transition-colors cursor-pointer"
                 :class="
-                  selectedFuel === fuel
+                  selectedFuels.includes(fuel)
                     ? 'bg-[#0072BC] border-[#0072BC] text-white'
                     : 'bg-white border-neutral-200 text-neutral-700 hover:border-[#0072BC]'
                 "
-                @click="selectedFuel = selectedFuel === fuel ? '' : fuel"
+                @click="toggleSelection(selectedFuels, fuel)"
               >
                 {{ fuel }}
               </button>
