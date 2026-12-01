@@ -67,7 +67,7 @@ watch(selectedMake, () => {
   selectedModel.value = ''
 })
 
-const conditions = ['New', 'Demo', 'Used']
+const conditions = ['New', 'Used']
 const transmissions = ['Automatic', 'Manual']
 const fuelTypes = ['Petrol', 'Diesel', 'Hybrid', 'Electric']
 const mileageOptions = [

@@ -56,7 +56,6 @@ function estimateMonthlyPayment(priceValue) {
 function normalizeCondition(raw) {
   const upper = String(raw || '').trim().toUpperCase()
   if (upper.includes('NEW')) return 'New'
-  if (upper.includes('DEMO')) return 'Demo'
   return 'Used'
 }
 

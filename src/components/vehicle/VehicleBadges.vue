@@ -16,7 +16,6 @@ defineProps({
 
 const conditionClasses = {
   New: 'bg-[#0072BC] text-white',
-  Demo: 'bg-white text-[#0072BC] border border-neutral-200',
   Used: 'bg-[#00436E] text-white',
 }
 
@@ -35,7 +34,7 @@ const fuelClasses = {
     "
   >
     <span
-      v-if="condition"
+      v-if="condition && condition !== 'Demo'"
       class="rounded-full font-medium shadow-sm"
       :class="[
         inline ? 'px-2.5 py-0.5 text-[11px] leading-tight' : 'px-3.5 py-1 text-xs',

@@ -166,7 +166,7 @@ const years = computed(() => {
   const set = new Set(stockVehicles.value.map((v) => v.year).filter(Boolean))
   return Array.from(set).sort((a, b) => b - a)
 })
-const conditions = ['New', 'Demo', 'Used']
+const conditions = ['New', 'Used']
 const transmissions = ['Automatic', 'Manual']
 const fuelTypes = ['Petrol', 'Diesel', 'Hybrid', 'Electric']
 const minPriceOptions = [
