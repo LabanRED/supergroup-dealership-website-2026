@@ -489,18 +489,18 @@ function scrollToCalculator() {
         <!-- Divider -->
         <SupergroupDivider />
 
-        <!-- More Listings From This Dealer -->
-        <MoreFromDealer :dealer-name="vehicle.dealer" :exclude-id="vehicle.id" />
-
-        <!-- Divider -->
-        <SupergroupDivider />
-
         <!-- Similar Vehicles -->
         <SimilarVehicles
           :body-type="vehicle.bodyType"
           :make="vehicle.make"
           :exclude-id="vehicle.id"
         />
+
+        <!-- Divider -->
+        <SupergroupDivider />
+
+        <!-- More Listings From This Dealer -->
+        <MoreFromDealer :dealer-name="vehicle.dealer" :exclude-id="vehicle.id" />
       </div>
     </div>
   </div>

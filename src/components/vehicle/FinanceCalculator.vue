@@ -25,7 +25,7 @@ const purchasePrice = ref(props.vehicle.priceValue ?? 0)
 const deposit = ref(0)
 const interestRate = ref(10.75)
 const paymentTerm = ref(72)
-const balloonPercent = ref(0)
+const balloonPercent = ref(35)
 
 // Snapshot used for "Your Estimated Terms*" (initialized with vehicle defaults and updated on Calculate)
 const calcSnapshot = ref({
@@ -33,7 +33,7 @@ const calcSnapshot = ref({
   deposit: 0,
   interestRate: 10.75,
   paymentTerm: 72,
-  balloonPercent: 0,
+  balloonPercent: 35,
 })
 
 function calculateTerms() {

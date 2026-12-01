@@ -105,7 +105,7 @@ function toggle(id) {
     class="!my-0 pt-[30px] pb-6 space-y-4"
     :class="activeDevice === 'mobile' ? '' : 'lg:pt-0 lg:pb-0'"
   >
-    <h2>Additional Specifications</h2>
+    <h2>Vehicle Specifications</h2>
 
     <div
       :class="
