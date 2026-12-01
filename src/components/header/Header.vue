@@ -7,7 +7,6 @@ import mobileLogo from '../../images/supergroup-dealerships-mobile-logo.webp'
 import desktopLogo from '../../images/supergroup-dealerships-desktop-logo.webp'
 import showroomMobileIcon from '../../images/supergroup-dealerships-showroom-mobile-icon.svg'
 import burgerMenuIcon from '../../images/burger-menu-icon.svg'
-import chargingStationIcon from '../../images/supergroup-dealerships-charging-station-icon.svg'
 
 const { activeDevice, setDevice, isLocal } = useDevicePreview()
 const { wishlistCount } = useWishlist()
@@ -202,25 +201,18 @@ function closeMenus() {
             :class="item.isChargingStation ? 'cursor-pointer hover:text-white' : 'cursor-default'"
           >
             <span>{{ item.label }}</span>
-            <span
+            <svg
               v-if="item.isChargingStation"
-              class="inline-flex items-center justify-center shrink-0 transition-[filter] duration-200 group-hover:drop-shadow-[0_0_10px_rgba(121,177,44,0.6)]"
+              aria-hidden="true"
+              class="w-[22px] h-[21px] shrink-0 text-white transition-all duration-200 group-hover:text-[#79B12C] group-hover:drop-shadow-[0_0_10px_rgba(121,177,44,0.6)]"
+              viewBox="0 0 25 24"
+              fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg"
             >
-              <span
-                aria-hidden="true"
-                class="block w-[22px] h-[21px] bg-white transition-colors duration-200 group-hover:bg-[#79B12C]"
-                :style="{
-                  maskImage: `url(${chargingStationIcon})`,
-                  WebkitMaskImage: `url(${chargingStationIcon})`,
-                  maskRepeat: 'no-repeat',
-                  WebkitMaskRepeat: 'no-repeat',
-                  maskSize: 'contain',
-                  WebkitMaskSize: 'contain',
-                  maskPosition: 'center',
-                  WebkitMaskPosition: 'center',
-                }"
-              ></span>
-            </span>
+              <path
+                d="M21.9705 6.03581L21.9809 3.69765C21.9826 3.35971 22.2958 3.08695 22.5692 3.03377C22.8427 2.98059 23.4042 3.08867 23.4129 3.49609L23.463 5.90458C23.958 6.29999 24.6121 5.61896 24.9894 6.58647C24.9894 7.25978 25.0231 7.9717 24.9703 8.66388C24.8544 10.1718 23.8239 11.3649 22.4126 11.84L22.3642 17.8784C22.3503 19.5518 21.1043 20.8642 19.4794 21.0194C17.4157 21.2167 15.7847 19.6368 15.9257 17.5919C15.988 16.687 15.5078 15.8851 14.4565 15.7933L14.4539 21.8214C14.8943 22.1139 15.1799 22.4998 15.1444 22.9767C15.1176 23.3361 14.8191 23.9983 14.2999 23.9983L0.87447 24C0.383865 24 0.071505 23.3721 0.0135323 23.0342C-0.0738594 22.5247 0.272246 22.0521 0.756794 21.8154L0.821689 2.63236C0.82688 1.20425 2.30042 0.024874 3.60611 0.0214431L11.5986 0C13.1396 0.145813 14.4037 1.37922 14.4107 2.99861L14.4557 13.4963C16.7867 13.5735 18.3839 15.5085 18.172 17.7558C18.1235 18.2695 18.5959 18.6847 19.0095 18.7439C19.4785 18.8108 20.066 18.4986 20.0669 17.9273L20.0781 11.8606C18.9394 11.4738 17.9254 10.5457 17.6052 9.39552C17.3655 8.53179 17.2626 7.27437 17.5187 6.38834C17.5948 6.1233 18.0032 6.03924 18.2325 6.02895L18.9317 5.99893L18.9585 3.62989C18.9628 3.24048 19.4742 2.99518 19.7493 3.01147C20.1127 3.03292 20.4623 3.30824 20.4692 3.74568L20.5064 6.01866L21.9696 6.03581H21.9705ZM6.54281 12.5434L10.735 8.94264C10.9557 8.75308 11.1356 8.56009 11.1296 8.29935C11.1244 8.08406 10.9626 7.68093 10.7099 7.67492L8.61945 7.62346L9.5747 4.60427C9.65603 4.34781 9.64998 4.11965 9.46221 3.93095C9.34194 3.81001 8.95171 3.74311 8.80375 3.87005L4.49733 7.57028C4.28447 7.75383 4.0846 7.9614 4.05518 8.20585C4.03182 8.39884 4.21352 8.85858 4.44109 8.86545L6.53416 8.92892L5.52094 12.214C5.46729 12.3873 5.74417 12.6643 5.89819 12.7175C6.06951 12.7775 6.3438 12.7149 6.54368 12.5434H6.54281Z"
+              />
+            </svg>
           </span>
         </template>
       </nav>
