@@ -171,8 +171,8 @@ function handleSubmit() {
             class="w-4 h-4 rounded-full accent-[#0072BC] cursor-pointer shrink-0"
           />
           <span>
-            I have read and agree to the Supergroup Dealerships Trading Pty Ltd
-            <a href="#privacy" class="font-semibold hover:underline" @click.stop>Privacy Policy</a>
+            All personal data managed in-line with Supergroup Dealerships PTY Ltd
+            <a href="#privacy" class="font-semibold hover:underline" @click.stop>privacy policy</a>
           </span>
         </label>
       </form>
