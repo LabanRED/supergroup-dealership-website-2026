@@ -77,11 +77,12 @@ function onCardClick(event) {
         @dragstart.prevent
       >
         <img
-          v-for="(img, idx) in vehicle.images.slice(0, 12)"
+          v-for="(img, idx) in (vehicle.cardImages || vehicle.images).slice(0, 12)"
           :key="idx"
-          :src="img"
+          :src="idx === 0 || idx <= activeImage + 1 ? img : undefined"
           :alt="`${vehicle.name} photo ${idx + 1}`"
-          loading="lazy"
+          :loading="idx === 0 ? 'eager' : 'lazy'"
+          decoding="async"
           draggable="false"
           class="w-full h-full shrink-0 snap-start snap-always object-cover"
         />

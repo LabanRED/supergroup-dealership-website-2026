@@ -1,8 +1,10 @@
-import { ref } from 'vue'
+import { ref, shallowRef } from 'vue'
 import { vehicles as fallbackVehicles } from '../data/vehicles.js'
 
 const FEED_URL = '/api/conexa/Stock?motorGroupId=89'
 const DIRECT_FEED_URL = 'https://conexa.r-e-d.co.za/api/Stock?motorGroupId=89'
+const CACHE_KEY = 'supergroup_stock_feed_v1'
+const CACHE_TTL_MS = 5 * 60 * 1000
 
 const UPPERCASE_BRANDS = new Set([
   'BMW',
@@ -180,6 +182,9 @@ function normalizeStockItem(item) {
     : item.image
       ? [item.image]
       : []
+  const cardImages = Array.isArray(item.thumbUrls) && item.thumbUrls.length > 0
+    ? item.thumbUrls.filter(Boolean)
+    : images
 
   const dealer = String(item.dealershipName || 'Supergroup Dealerships').trim()
   const addressParts = [item.streetAddress, item.city].map((s) => String(s || '').trim()).filter(Boolean)
@@ -220,15 +225,43 @@ function normalizeStockItem(item) {
       description ||
       `${year} ${make} ${model} ${trim} available at ${dealer}. Contact our sales team for full vehicle details and tailored finance options.`,
     images,
+    cardImages,
   }
 }
 
-const stockVehicles = ref(fallbackVehicles)
-const stockTotal = ref(fallbackVehicles.length)
+function readCachedFeed() {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = window.sessionStorage.getItem(CACHE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (!parsed || !Array.isArray(parsed.vehicles) || !parsed.vehicles.length) return null
+    if (Date.now() - parsed.timestamp > CACHE_TTL_MS) return null
+    return parsed
+  } catch {
+    return null
+  }
+}
+
+function writeCachedFeed(vehicles, total) {
+  if (typeof window === 'undefined') return
+  try {
+    window.sessionStorage.setItem(
+      CACHE_KEY,
+      JSON.stringify({ timestamp: Date.now(), total, vehicles }),
+    )
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+const cached = readCachedFeed()
+const stockVehicles = shallowRef(cached ? cached.vehicles : fallbackVehicles)
+const stockTotal = ref(cached ? cached.total : fallbackVehicles.length)
 const isLoading = ref(false)
 const feedError = ref(null)
-const hasLoaded = ref(false)
-const usingLiveFeed = ref(false)
+const hasLoaded = ref(Boolean(cached))
+const usingLiveFeed = ref(Boolean(cached))
 let inflightPromise = null
 
 async function loadStockFeed() {
@@ -254,9 +287,11 @@ async function loadStockFeed() {
         .filter((v) => v.id && v.images.length > 0)
 
       if (normalized.length > 0) {
+        const total = Number(data?.total) || normalized.length
         stockVehicles.value = normalized
-        stockTotal.value = Number(data?.total) || normalized.length
+        stockTotal.value = total
         usingLiveFeed.value = true
+        writeCachedFeed(normalized, total)
       }
       hasLoaded.value = true
     } catch (err) {
