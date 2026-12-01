@@ -51,10 +51,10 @@ const { activeDevice } = useDevicePreview()
         "
       ></div>
 
-      <!-- Background Supergroup Symbol (fades in and out behind hero text at 40% opacity) -->
+      <!-- Background Supergroup Symbol (static at 40% opacity behind hero text) -->
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 top-4 z-[5] flex items-center justify-center hero-symbol-intro"
+        class="pointer-events-none absolute inset-x-0 top-4 z-[5] flex items-center justify-center opacity-40"
         :class="activeDevice === 'mobile' ? '' : 'md:top-[42px]'"
       >
         <img
@@ -180,12 +180,6 @@ const { activeDevice } = useDevicePreview()
   animation: heroFadeIn 0.6s ease-out both;
 }
 
-.hero-symbol-intro {
-  animation:
-    symbolIntro 1.8s ease-in-out both,
-    symbolBehindPulse 5s ease-in-out 1.8s infinite;
-}
-
 .hero-copy-reveal {
   animation: heroCopyReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.25s both;
 }
@@ -202,37 +196,6 @@ const { activeDevice } = useDevicePreview()
   }
   to {
     opacity: 1;
-  }
-}
-
-@keyframes symbolIntro {
-  0% {
-    opacity: 0;
-    transform: scale(0.85);
-  }
-  30% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  65% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-}
-
-@keyframes symbolBehindPulse {
-  0%,
-  100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.05;
-    transform: scale(0.96);
   }
 }
 
