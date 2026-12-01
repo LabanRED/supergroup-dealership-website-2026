@@ -182,7 +182,7 @@ function closeMenus() {
 
       <!-- Desktop Navigation -->
       <nav
-        class="items-center gap-5 xl:gap-6 text-xs font-medium tracking-wide uppercase text-neutral-300 overflow-x-auto"
+        class="items-center gap-5 xl:gap-6 text-base font-medium tracking-wide uppercase text-neutral-300 overflow-x-auto"
         :class="activeDevice === 'mobile' ? 'hidden' : 'hidden md:flex'"
         style="scrollbar-width: none;"
       >
