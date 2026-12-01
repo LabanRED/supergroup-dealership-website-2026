@@ -114,7 +114,6 @@ const selectedCondition = ref('')
 const selectedTransmission = ref('')
 const selectedFuel = ref('')
 const selectedBodyType = ref('')
-const selectedDealer = ref('')
 
 const modelsByMake = computed(() => {
   const map = {}
@@ -175,10 +174,6 @@ const bodyTypes = computed(() => {
   const set = new Set(stockVehicles.value.map((v) => v.bodyType).filter(Boolean))
   return Array.from(set).sort((a, b) => a.localeCompare(b))
 })
-const dealers = computed(() => {
-  const set = new Set(stockVehicles.value.map((v) => v.dealer).filter(Boolean))
-  return Array.from(set).sort((a, b) => a.localeCompare(b))
-})
 const minPriceOptions = [
   { label: 'R 150,000', value: 150000 },
   { label: 'R 250,000', value: 250000 },
@@ -210,7 +205,6 @@ const openSidebarGroups = ref({
   transmission: false,
   fuel: false,
   bodyType: false,
-  dealer: false,
 })
 
 function toggleSidebarGroup(key) {
@@ -236,7 +230,6 @@ const filteredVehicles = computed(() => {
     if (selectedTransmission.value && v.transmission !== selectedTransmission.value) return false
     if (selectedFuel.value && v.fuelType !== selectedFuel.value) return false
     if (selectedBodyType.value && v.bodyType !== selectedBodyType.value) return false
-    if (selectedDealer.value && v.dealer !== selectedDealer.value) return false
     if (q && !`${v.name} ${v.trim} ${v.dealer} ${v.fuelType} ${v.bodyType}`.toLowerCase().includes(q)) return false
     return true
   })
@@ -302,7 +295,6 @@ watch(
     selectedTransmission,
     selectedFuel,
     selectedBodyType,
-    selectedDealer,
     sortBy,
     stockVehicles,
   ],
@@ -324,7 +316,6 @@ const activeFilterCount = computed(() => {
     selectedTransmission.value,
     selectedFuel.value,
     selectedBodyType.value,
-    selectedDealer.value,
   ].filter(Boolean).length
 })
 
@@ -349,7 +340,6 @@ function resetFilters() {
   selectedTransmission.value = ''
   selectedFuel.value = ''
   selectedBodyType.value = ''
-  selectedDealer.value = ''
   sortBy.value = 'price-asc'
   if (typeof window !== 'undefined' && window.location.hash.startsWith('#showroom?')) {
     window.history.replaceState(null, '', '#showroom')
@@ -640,15 +630,6 @@ function onCardClick(vehicleId, event) {
                   </select>
 
                   <select
-                    v-model="selectedDealer"
-                    aria-label="Dealer"
-                    class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
-                  >
-                    <option value="">Dealer</option>
-                    <option v-for="d in dealers" :key="d" :value="d">{{ d }}</option>
-                  </select>
-
-                  <select
                     v-model="sortBy"
                     aria-label="Sort By"
                     class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
@@ -823,7 +804,7 @@ function onCardClick(vehicleId, event) {
             </div>
           </div>
 
-          <!-- Condition -->
+          <!-- Vehicle Type -->
           <div class="py-3">
             <button
               type="button"
@@ -831,7 +812,7 @@ function onCardClick(vehicleId, event) {
               @click="toggleSidebarGroup('condition')"
             >
               <span class="inline-flex items-center gap-1.5">
-                <span>Condition</span>
+                <span>Vehicle Type</span>
                 <span v-if="selectedCondition" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
               </span>
               <svg
@@ -1091,40 +1072,6 @@ function onCardClick(vehicleId, event) {
               >
                 <option value="">All Body Types</option>
                 <option v-for="body in bodyTypes" :key="body" :value="body">{{ body }}</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Dealership -->
-          <div class="py-3">
-            <button
-              type="button"
-              class="w-full flex items-center justify-between text-xs font-medium text-[#004A87] cursor-pointer"
-              @click="toggleSidebarGroup('dealer')"
-            >
-              <span class="inline-flex items-center gap-1.5">
-                <span>Dealership</span>
-                <span v-if="selectedDealer" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
-              </span>
-              <svg
-                class="w-4 h-4 text-[#0072BC] transition-transform duration-200"
-                :class="{ 'rotate-180': openSidebarGroups.dealer }"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
-              </svg>
-            </button>
-            <div v-if="openSidebarGroups.dealer" class="mt-3">
-              <select
-                v-model="selectedDealer"
-                aria-label="Sidebar Dealership"
-                class="w-full rounded-xl border border-neutral-200 bg-neutral-50/70 px-3 py-2 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
-              >
-                <option value="">All Dealerships</option>
-                <option v-for="d in dealers" :key="d" :value="d">{{ d }}</option>
               </select>
             </div>
           </div>
