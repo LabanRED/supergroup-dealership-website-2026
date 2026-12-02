@@ -67,7 +67,10 @@ watch(selectedMake, () => {
   selectedModel.value = ''
 })
 
-const conditions = ['New', 'Used']
+const conditions = [
+  { label: 'Pre-Owned', value: 'Used' },
+  { label: 'New', value: 'New' },
+]
 const transmissions = ['Automatic', 'Manual']
 const fuelTypes = ['Petrol', 'Diesel', 'Hybrid', 'Electric']
 const mileageOptions = [
@@ -289,11 +292,11 @@ function submitSearch() {
 
             <select
               v-model="selectedCondition"
-              aria-label="New / Used"
+              aria-label="Vehicle Type"
               class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
             >
-              <option value="">New / Used</option>
-              <option v-for="cond in conditions" :key="cond" :value="cond">{{ cond }}</option>
+              <option value="">Vehicle Type</option>
+              <option v-for="cond in conditions" :key="cond.value" :value="cond.value">{{ cond.label }}</option>
             </select>
 
             <select

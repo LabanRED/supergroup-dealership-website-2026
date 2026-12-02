@@ -42,7 +42,10 @@ const sortLabel = computed(
   () => sortOptions.find((opt) => opt.value === sortBy.value)?.label ?? 'Price - Low to High',
 )
 
-const conditions = ['New', 'Used']
+const conditions = [
+  { label: 'Pre-Owned', value: 'Used' },
+  { label: 'New', value: 'New' },
+]
 const transmissions = ['Automatic', 'Manual']
 const fuelTypes = ['Petrol', 'Diesel', 'Hybrid', 'Electric']
 
@@ -366,17 +369,17 @@ function resetFilters() {
             <div v-if="openSidebarGroups.condition" class="mt-3 flex flex-wrap gap-1.5">
               <button
                 v-for="cond in conditions"
-                :key="cond"
+                :key="cond.value"
                 type="button"
                 class="rounded-full px-3 py-1 text-xs font-medium border transition-colors cursor-pointer"
                 :class="
-                  selectedConditions.includes(cond)
+                  selectedConditions.includes(cond.value)
                     ? 'bg-[#0072BC] border-[#0072BC] text-white'
                     : 'bg-white border-neutral-200 text-neutral-700 hover:border-[#0072BC]'
                 "
-                @click="toggleCondition(cond)"
+                @click="toggleCondition(cond.value)"
               >
-                {{ cond }}
+                {{ cond.label }}
               </button>
             </div>
           </div>

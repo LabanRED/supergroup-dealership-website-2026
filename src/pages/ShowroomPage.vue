@@ -188,7 +188,10 @@ const years = computed(() => {
   const set = new Set(stockVehicles.value.map((v) => v.year).filter(Boolean))
   return Array.from(set).sort((a, b) => b - a)
 })
-const conditions = ['New', 'Used']
+const conditions = [
+  { label: 'Pre-Owned', value: 'Used' },
+  { label: 'New', value: 'New' },
+]
 const transmissions = ['Automatic', 'Manual']
 const fuelTypes = ['Petrol', 'Diesel', 'Hybrid', 'Electric']
 const minPriceOptions = [
@@ -630,7 +633,7 @@ function onCardClick(vehicleId, event) {
                     @change="selectedConditions = $event.target.value ? [$event.target.value] : []"
                   >
                     <option value="">Vehicle Type</option>
-                    <option v-for="cond in conditions" :key="cond" :value="cond">{{ cond }}</option>
+                    <option v-for="cond in conditions" :key="cond.value" :value="cond.value">{{ cond.label }}</option>
                   </select>
 
                   <select
@@ -862,17 +865,17 @@ function onCardClick(vehicleId, event) {
             <div v-if="openSidebarGroups.condition" class="mt-3 flex flex-wrap gap-1.5">
               <button
                 v-for="cond in conditions"
-                :key="cond"
+                :key="cond.value"
                 type="button"
                 class="rounded-full px-3 py-1 text-xs font-medium border transition-colors cursor-pointer"
                 :class="
-                  selectedConditions.includes(cond)
+                  selectedConditions.includes(cond.value)
                     ? 'bg-[#0072BC] border-[#0072BC] text-white'
                     : 'bg-white border-neutral-200 text-neutral-700 hover:border-[#0072BC]'
                 "
-                @click="toggleCondition(cond)"
+                @click="toggleCondition(cond.value)"
               >
-                {{ cond }}
+                {{ cond.label }}
               </button>
             </div>
           </div>
