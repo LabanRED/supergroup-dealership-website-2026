@@ -202,7 +202,7 @@ function closeMenus() {
           >
             <span>{{ item.label }}</span>
             <svg
-              v-if="item.isChargingStation"
+              v-if="false && item.isChargingStation"
               aria-hidden="true"
               class="w-[22px] h-[21px] shrink-0 text-white transition-all duration-200 group-hover:text-[#79B12C] group-hover:drop-shadow-[0_0_10px_rgba(121,177,44,0.6)]"
               viewBox="0 0 25 24"
