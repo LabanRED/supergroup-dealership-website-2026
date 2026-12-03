@@ -8,6 +8,8 @@ defineProps({
   },
 })
 
+const emit = defineEmits(['ready'])
+
 const CROSSFADE_SECONDS = 1.2
 
 const videoA = ref(null)
@@ -56,8 +58,24 @@ function handleEnded(slotIndex) {
   isCrossfading = false
 }
 
+let hasEmittedReady = false
+function emitReady() {
+  if (hasEmittedReady) return
+  hasEmittedReady = true
+  emit('ready')
+}
+
 onMounted(() => {
-  videoA.value?.play().catch(() => {})
+  const el = videoA.value
+  if (el) {
+    if (el.readyState >= 2) {
+      emitReady()
+    } else {
+      el.addEventListener('loadeddata', emitReady, { once: true })
+      el.addEventListener('canplay', emitReady, { once: true })
+    }
+    el.play().catch(() => {})
+  }
 })
 
 onUnmounted(() => {

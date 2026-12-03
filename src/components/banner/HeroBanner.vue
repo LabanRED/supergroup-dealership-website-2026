@@ -1,4 +1,5 @@
 <script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
 import { useDevicePreview } from '../../composables/useDevicePreview.js'
 import CrossfadeVideo from './CrossfadeVideo.vue'
 import mobileHeroVideo from '../../images/supergroup-dealerships-mobile-hero-banner-background.mp4'
@@ -6,11 +7,35 @@ import desktopHeroVideo from '../../images/supergroup-dealerships-desktop-hero-b
 import supergroupSymbol from '../../images/supergroup-dealerships-logo-blue-white.webp'
 
 const { activeDevice } = useDevicePreview()
+const videoReady = ref(false)
+let fallbackTimer = null
+
+function handleVideoReady() {
+  videoReady.value = true
+  if (fallbackTimer) {
+    window.clearTimeout(fallbackTimer)
+    fallbackTimer = null
+  }
+}
+
+onMounted(() => {
+  // Safety fallback in case video takes too long or autoplay is blocked
+  fallbackTimer = window.setTimeout(() => {
+    videoReady.value = true
+  }, 1500)
+})
+
+onUnmounted(() => {
+  if (fallbackTimer) {
+    window.clearTimeout(fallbackTimer)
+  }
+})
 </script>
 
 <template>
   <section
     class="!mt-0 hero-fade-in w-full px-0 !mb-0"
+    :class="{ 'hero-sequence-ready': videoReady }"
   >
     <div
       class="relative overflow-hidden bg-[#000A31] text-white flex flex-col items-center justify-start text-center rounded-none"
@@ -24,12 +49,14 @@ const { activeDevice } = useDevicePreview()
       <CrossfadeVideo
         :src="mobileHeroVideo"
         :class="activeDevice === 'mobile' ? 'block' : 'block md:hidden'"
+        @ready="handleVideoReady"
       />
 
       <!-- Desktop Background Video (Crossfade Loop) -->
       <CrossfadeVideo
         :src="desktopHeroVideo"
         :class="activeDevice === 'mobile' ? 'hidden' : 'hidden md:block'"
+        @ready="handleVideoReady"
       />
 
       <!-- Subtle top dark scrim for text legibility -->
@@ -204,31 +231,40 @@ const { activeDevice } = useDevicePreview()
   animation: heroFadeIn 0.6s ease-out both;
 }
 
-.hero-intro-overlay {
+.hero-journey-in,
+.hero-starts-in,
+.hero-symbol-intro,
+.hero-copy-reveal,
+.hero-filter-reveal,
+.sunflare-shine {
+  opacity: 0;
+}
+
+.hero-sequence-ready .hero-intro-overlay {
   animation: heroIntroOut 0.7s cubic-bezier(0.4, 0, 0.2, 1) 2.3s forwards;
 }
 
-.hero-journey-in {
+.hero-sequence-ready .hero-journey-in {
   animation: journeyFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
 }
 
-.hero-starts-in {
+.hero-sequence-ready .hero-starts-in {
   animation: startsHereReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both;
 }
 
-.hero-symbol-intro {
+.hero-sequence-ready .hero-symbol-intro {
   animation: symbolIntro 1.6s cubic-bezier(0.16, 1, 0.3, 1) 2.7s both;
 }
 
-.hero-copy-reveal {
+.hero-sequence-ready .hero-copy-reveal {
   animation: heroCopyReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 3.6s both;
 }
 
-.hero-filter-reveal {
+.hero-sequence-ready .hero-filter-reveal {
   animation: heroFilterReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 3.85s both;
 }
 
-.sunflare-shine {
+.hero-sequence-ready .sunflare-shine {
   animation:
     sunflareAppear 0.9s ease-out 4.25s both,
     sunflarePulse 3.6s ease-in-out 5.15s infinite;
