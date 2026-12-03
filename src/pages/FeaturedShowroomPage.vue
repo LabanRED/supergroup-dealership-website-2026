@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useDevicePreview } from '../composables/useDevicePreview.js'
 import { useStockFeed } from '../composables/useStockFeed.js'
 import filterIcon from '../images/filter-icon.svg'
@@ -182,6 +182,48 @@ const activeFilterCount = computed(() => {
 })
 
 const resultsSectionRef = ref(null)
+const loadMoreSentinelRef = ref(null)
+const BATCH_SIZE = 12
+const visibleCount = ref(BATCH_SIZE)
+
+const visibleFeaturedVehicles = computed(() =>
+  filteredFeaturedVehicles.value.slice(0, visibleCount.value),
+)
+
+const hasMoreFeatured = computed(
+  () => visibleCount.value < filteredFeaturedVehicles.value.length,
+)
+
+function loadMoreFeatured() {
+  if (!hasMoreFeatured.value) return
+  visibleCount.value = Math.min(
+    visibleCount.value + BATCH_SIZE,
+    filteredFeaturedVehicles.value.length,
+  )
+}
+
+watch(filteredFeaturedVehicles, () => {
+  visibleCount.value = BATCH_SIZE
+})
+
+let sentinelObserver = null
+
+onMounted(() => {
+  if (!loadMoreSentinelRef.value || typeof IntersectionObserver === 'undefined') return
+  sentinelObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        loadMoreFeatured()
+      }
+    },
+    { rootMargin: '300px 0px' },
+  )
+  sentinelObserver.observe(loadMoreSentinelRef.value)
+})
+
+onUnmounted(() => {
+  sentinelObserver?.disconnect()
+})
 
 function applySidebarFilters() {
   resultsSectionRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -637,14 +679,29 @@ function resetFilters() {
           "
         >
           <VehicleCard
-            v-for="vehicle in filteredFeaturedVehicles"
+            v-for="(vehicle, idx) in visibleFeaturedVehicles"
             :key="vehicle.id"
             :vehicle="vehicle"
+            :eager-image="idx < 6"
           />
         </div>
 
         <div
-          v-else
+          v-if="hasMoreFeatured"
+          ref="loadMoreSentinelRef"
+          class="flex justify-center pt-2"
+        >
+          <button
+            type="button"
+            class="rounded-full border border-[#0072BC] px-6 py-2.5 text-xs font-medium text-[#0072BC] hover:bg-[#0072BC] hover:text-white transition-colors cursor-pointer"
+            @click="loadMoreFeatured"
+          >
+            Load More ({{ filteredFeaturedVehicles.length - visibleFeaturedVehicles.length }} remaining)
+          </button>
+        </div>
+
+        <div
+          v-else-if="filteredFeaturedVehicles.length === 0"
           class="rounded-[24px] border border-neutral-200 bg-neutral-50 p-10 text-center space-y-3"
         >
           <p class="text-sm font-semibold text-neutral-800">No featured vehicles match your filters</p>

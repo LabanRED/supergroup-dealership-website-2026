@@ -51,7 +51,31 @@ const { activeDevice } = useDevicePreview()
         "
       ></div>
 
-      <!-- Background Supergroup Symbol (fades in on load, then settles statically at 40% opacity) -->
+      <!-- Intro Tagline: "Your Journey" fades in from bottom, "Starts Here" reveals, then fades out -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-5 hero-intro-overlay"
+        :class="activeDevice === 'mobile' ? 'pb-28' : 'pb-28 md:pb-8'"
+      >
+        <p
+          class="font-poppins font-semibold text-center text-white select-none drop-shadow-[0_4px_24px_rgba(0,10,49,0.55)]"
+          :class="
+            activeDevice === 'mobile'
+              ? 'text-[22px] leading-snug'
+              : 'text-[22px] leading-snug sm:text-[38px] md:text-[56px] md:leading-[1.15]'
+          "
+        >
+          <span class="inline-block hero-journey-in">Your Journey</span>
+          <span
+            class="inline-block hero-starts-in"
+            :class="activeDevice === 'mobile' ? 'ml-1.5' : 'ml-1.5 md:ml-3.5'"
+          >
+            Starts Here
+          </span>
+        </p>
+      </div>
+
+      <!-- Background Supergroup Symbol (fades in after intro, then settles statically at 40% opacity) -->
       <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-x-0 top-4 z-[5] flex items-center justify-center hero-symbol-intro"
@@ -152,7 +176,7 @@ const { activeDevice } = useDevicePreview()
       <!-- Desktop Search & Filter Slot (50px below Hero Copy) -->
       <div
         v-if="$slots.default"
-        class="relative z-20 w-full mt-[50px]"
+        class="relative z-20 w-full mt-[50px] hero-filter-reveal"
         :class="activeDevice === 'mobile' ? 'hidden' : 'hidden md:block'"
       >
         <slot />
@@ -180,18 +204,81 @@ const { activeDevice } = useDevicePreview()
   animation: heroFadeIn 0.6s ease-out both;
 }
 
+.hero-intro-overlay {
+  animation: heroIntroOut 0.7s cubic-bezier(0.4, 0, 0.2, 1) 2.3s forwards;
+}
+
+.hero-journey-in {
+  animation: journeyFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.hero-starts-in {
+  animation: startsHereReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both;
+}
+
 .hero-symbol-intro {
-  animation: symbolIntro 1.8s ease-in-out both;
+  animation: symbolIntro 1.6s cubic-bezier(0.16, 1, 0.3, 1) 2.7s both;
 }
 
 .hero-copy-reveal {
-  animation: heroCopyReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.25s both;
+  animation: heroCopyReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 3.6s both;
+}
+
+.hero-filter-reveal {
+  animation: heroFilterReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 3.85s both;
 }
 
 .sunflare-shine {
   animation:
-    sunflareAppear 0.9s ease-out 1.85s both,
-    sunflarePulse 3.6s ease-in-out 2.75s infinite;
+    sunflareAppear 0.9s ease-out 4.25s both,
+    sunflarePulse 3.6s ease-in-out 5.15s infinite;
+}
+
+@keyframes journeyFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes startsHereReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroIntroOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+    visibility: hidden;
+  }
+}
+
+@keyframes heroFilterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes heroFadeIn {

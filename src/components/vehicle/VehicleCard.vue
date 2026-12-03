@@ -15,6 +15,10 @@ const props = defineProps({
     type: Object,
     required: true,
   },
+  eagerImage: {
+    type: Boolean,
+    default: true,
+  },
 })
 
 const { isFavorite, toggleFavorite } = useWishlist()
@@ -81,7 +85,7 @@ function onCardClick(event) {
           :key="idx"
           :src="idx === 0 || idx <= activeImage + 1 ? img : undefined"
           :alt="`${vehicle.name} photo ${idx + 1}`"
-          :loading="idx === 0 ? 'eager' : 'lazy'"
+          :loading="idx === 0 && eagerImage ? 'eager' : 'lazy'"
           decoding="async"
           draggable="false"
           class="w-full h-full shrink-0 snap-start snap-always object-cover"
