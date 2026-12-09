@@ -415,10 +415,12 @@ function scrollToCalculator() {
                 v-if="vehicle.images.length > 1"
                 type="button"
                 aria-label="Scroll thumbnails left"
-                class="shrink-0 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                class="shrink-0 w-8 h-8 rounded-full border border-neutral-300 bg-white text-neutral-800 shadow-sm flex items-center justify-center cursor-pointer transition-all hover:bg-gradient-to-r hover:from-[#0072BC] hover:to-[#2FA6F3] hover:border-transparent hover:text-white active:scale-95"
                 @click.stop="scrollThumbs(-1)"
               >
-                <img :src="chevronGalleryIcon" alt="" class="w-[24px] h-[23px] select-none" draggable="false" />
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
               </button>
 
               <div
@@ -445,10 +447,12 @@ function scrollToCalculator() {
                 v-if="vehicle.images.length > 1"
                 type="button"
                 aria-label="Scroll thumbnails right"
-                class="shrink-0 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                class="shrink-0 w-8 h-8 rounded-full border border-neutral-300 bg-white text-neutral-800 shadow-sm flex items-center justify-center cursor-pointer transition-all hover:bg-gradient-to-r hover:from-[#0072BC] hover:to-[#2FA6F3] hover:border-transparent hover:text-white active:scale-95"
                 @click.stop="scrollThumbs(1)"
               >
-                <img :src="chevronGalleryIcon" alt="" class="w-[24px] h-[23px] rotate-180 select-none" draggable="false" />
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
               </button>
             </div>
 
