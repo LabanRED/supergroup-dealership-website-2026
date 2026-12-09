@@ -7,6 +7,7 @@ import { createDragScrollHandler } from '../composables/useDragScroll.js'
 import { useStockFeed } from '../composables/useStockFeed.js'
 import hybridHevIcon from '../images/hybrid-hev-icon.svg'
 import electricIcon from '../images/electric-icon.svg'
+import chevronGalleryIcon from '../images/chevron-cart-gallery-indicator.svg'
 import VehicleOverview from '../components/vehicle/VehicleOverview.vue'
 import VehicleSpecifications from '../components/vehicle/VehicleSpecifications.vue'
 import SupergroupDivider from '../components/common/SupergroupDivider.vue'
@@ -36,6 +37,7 @@ const hasPassedEnquire = ref(false)
 const topSectionRef = ref(null)
 const activeIndex = ref(0)
 const mainTrackRef = ref(null)
+const thumbTrackRef = ref(null)
 let scrollContainer = null
 
 function syncHash() {
@@ -98,6 +100,25 @@ function selectPhoto(idx) {
   if (!track) return
   track.scrollTo({
     left: idx * track.clientWidth,
+    behavior: 'smooth',
+  })
+  const thumbBtn = thumbTrackRef.value?.children?.[idx]
+  thumbBtn?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest', inline: 'nearest' })
+}
+
+function stepPhoto(delta) {
+  const total = vehicle.value?.images?.length || 0
+  if (total <= 1) return
+  const next = (activeIndex.value + delta + total) % total
+  selectPhoto(next)
+}
+
+function scrollThumbs(direction) {
+  const track = thumbTrackRef.value
+  if (!track) return
+  const amount = Math.max(200, Math.round(track.clientWidth * 0.75))
+  track.scrollBy({
+    left: direction * amount,
     behavior: 'smooth',
   })
 }
@@ -365,25 +386,69 @@ function scrollToCalculator() {
                   :class="activeDevice === 'mobile' ? '' : 'lg:object-contain'"
                 />
               </div>
+
+              <!-- Main Gallery Left / Right Chevrons -->
+              <button
+                v-if="vehicle.images.length > 1"
+                type="button"
+                aria-label="Previous photo"
+                class="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                @click.stop="stepPhoto(-1)"
+              >
+                <img :src="chevronGalleryIcon" alt="" class="w-[28px] h-[27px] select-none" draggable="false" />
+              </button>
+
+              <button
+                v-if="vehicle.images.length > 1"
+                type="button"
+                aria-label="Next photo"
+                class="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                @click.stop="stepPhoto(1)"
+              >
+                <img :src="chevronGalleryIcon" alt="" class="w-[28px] h-[27px] rotate-180 select-none" draggable="false" />
+              </button>
             </div>
 
-            <!-- Thumbnail Strip -->
-            <div
-              class="flex items-center gap-2 overflow-x-auto pb-1"
-              style="scrollbar-width: none;"
-            >
-              <button
-                v-for="(img, idx) in vehicle.images"
-                :key="idx"
-                type="button"
-                class="shrink-0 w-20 h-14 rounded-xl overflow-hidden border-2 transition-colors cursor-pointer"
-                :class="[
-                  activeDevice === 'mobile' ? '' : 'md:w-24 md:h-16',
-                  activeIndex === idx ? 'border-[#0072BC]' : 'border-transparent opacity-75 hover:opacity-100',
-                ]"
-                @click="selectPhoto(idx)"
+            <!-- Thumbnail Strip with Scroll Chevrons -->
+            <div class="relative">
+              <div
+                ref="thumbTrackRef"
+                class="flex items-center gap-2 overflow-x-auto pb-1 scroll-smooth"
+                style="scrollbar-width: none;"
               >
-                <img :src="img" :alt="`Thumbnail ${idx + 1}`" class="w-full h-full object-cover" />
+                <button
+                  v-for="(img, idx) in vehicle.images"
+                  :key="idx"
+                  type="button"
+                  class="shrink-0 w-20 h-14 rounded-xl overflow-hidden border-2 transition-colors cursor-pointer"
+                  :class="[
+                    activeDevice === 'mobile' ? '' : 'md:w-24 md:h-16',
+                    activeIndex === idx ? 'border-[#0072BC]' : 'border-transparent opacity-75 hover:opacity-100',
+                  ]"
+                  @click="selectPhoto(idx)"
+                >
+                  <img :src="img" :alt="`Thumbnail ${idx + 1}`" class="w-full h-full object-cover" />
+                </button>
+              </div>
+
+              <button
+                v-if="vehicle.images.length > 1"
+                type="button"
+                aria-label="Scroll thumbnails left"
+                class="absolute left-1 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                @click.stop="scrollThumbs(-1)"
+              >
+                <img :src="chevronGalleryIcon" alt="" class="w-[21px] h-[20px] select-none" draggable="false" />
+              </button>
+
+              <button
+                v-if="vehicle.images.length > 1"
+                type="button"
+                aria-label="Scroll thumbnails right"
+                class="absolute right-1 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                @click.stop="scrollThumbs(1)"
+              >
+                <img :src="chevronGalleryIcon" alt="" class="w-[21px] h-[20px] rotate-180 select-none" draggable="false" />
               </button>
             </div>
 
