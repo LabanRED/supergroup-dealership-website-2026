@@ -409,11 +409,21 @@ function scrollToCalculator() {
               </button>
             </div>
 
-            <!-- Thumbnail Strip with Scroll Chevrons -->
-            <div class="relative">
+            <!-- Thumbnail Strip with Side Chevrons -->
+            <div class="flex items-center gap-2">
+              <button
+                v-if="vehicle.images.length > 1"
+                type="button"
+                aria-label="Scroll thumbnails left"
+                class="shrink-0 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                @click.stop="scrollThumbs(-1)"
+              >
+                <img :src="chevronGalleryIcon" alt="" class="w-[24px] h-[23px] select-none" draggable="false" />
+              </button>
+
               <div
                 ref="thumbTrackRef"
-                class="flex items-center gap-2 overflow-x-auto pb-1 scroll-smooth"
+                class="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto pb-1 scroll-smooth"
                 style="scrollbar-width: none;"
               >
                 <button
@@ -434,21 +444,11 @@ function scrollToCalculator() {
               <button
                 v-if="vehicle.images.length > 1"
                 type="button"
-                aria-label="Scroll thumbnails left"
-                class="absolute left-1 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
-                @click.stop="scrollThumbs(-1)"
-              >
-                <img :src="chevronGalleryIcon" alt="" class="w-[21px] h-[20px] select-none" draggable="false" />
-              </button>
-
-              <button
-                v-if="vehicle.images.length > 1"
-                type="button"
                 aria-label="Scroll thumbnails right"
-                class="absolute right-1 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                class="shrink-0 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
                 @click.stop="scrollThumbs(1)"
               >
-                <img :src="chevronGalleryIcon" alt="" class="w-[21px] h-[20px] rotate-180 select-none" draggable="false" />
+                <img :src="chevronGalleryIcon" alt="" class="w-[24px] h-[23px] rotate-180 select-none" draggable="false" />
               </button>
             </div>
 
