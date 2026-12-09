@@ -365,8 +365,8 @@ function scrollToCalculator() {
             :class="activeDevice === 'mobile' ? '' : 'lg:col-start-1 lg:col-span-6 lg:row-start-1'"
           >
             <div
-              class="relative aspect-[16/11] rounded-2xl overflow-hidden bg-neutral-100"
-              :class="activeDevice === 'mobile' ? '' : 'lg:aspect-[4/3] lg:max-h-[calc(100vh-320px)]'"
+              class="relative w-full aspect-[16/11] rounded-2xl overflow-hidden bg-neutral-100"
+              :class="activeDevice === 'mobile' ? '' : 'lg:aspect-auto lg:h-[min(560px,calc(100vh-300px))] lg:min-h-[380px]'"
             >
               <div
                 ref="mainTrackRef"
@@ -383,7 +383,6 @@ function scrollToCalculator() {
                   :alt="`${vehicle.name} photo ${idx + 1}`"
                   draggable="false"
                   class="w-full h-full shrink-0 snap-start snap-always object-cover"
-                  :class="activeDevice === 'mobile' ? '' : 'lg:object-contain'"
                 />
               </div>
 
