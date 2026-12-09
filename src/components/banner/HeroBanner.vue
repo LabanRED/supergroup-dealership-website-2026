@@ -6,12 +6,20 @@ import mobileHeroVideo from '../../images/supergroup-dealerships-mobile-hero-ban
 import desktopHeroVideo from '../../images/supergroup-dealerships-desktop-hero-banner-background.mp4'
 import supergroupSymbol from '../../images/supergroup-dealerships-logo-blue-white.webp'
 
+const emit = defineEmits(['sequence-ready'])
+
 const { activeDevice } = useDevicePreview()
 const videoReady = ref(false)
 let fallbackTimer = null
 
-function handleVideoReady() {
+function markReady() {
+  if (videoReady.value) return
   videoReady.value = true
+  emit('sequence-ready')
+}
+
+function handleVideoReady() {
+  markReady()
   if (fallbackTimer) {
     window.clearTimeout(fallbackTimer)
     fallbackTimer = null
@@ -21,7 +29,7 @@ function handleVideoReady() {
 onMounted(() => {
   // Safety fallback in case video takes too long or autoplay is blocked
   fallbackTimer = window.setTimeout(() => {
-    videoReady.value = true
+    markReady()
   }, 1500)
 })
 
