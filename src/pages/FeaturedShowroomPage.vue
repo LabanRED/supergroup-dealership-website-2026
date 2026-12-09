@@ -13,6 +13,7 @@ const query = ref('')
 const selectedMake = ref('')
 const selectedModel = ref('')
 const selectedConditions = ref(['Used'])
+const conditionTouched = ref(false)
 const selectedMinPrice = ref('')
 const selectedMaxPrice = ref('')
 const selectedMinYear = ref('')
@@ -28,7 +29,10 @@ function toggleArrayItem(listRef, value) {
     : [...listRef.value, value]
 }
 
-const toggleCondition = (val) => toggleArrayItem(selectedConditions, val)
+const toggleCondition = (val) => {
+  conditionTouched.value = true
+  toggleArrayItem(selectedConditions, val)
+}
 const toggleTransmission = (val) => toggleArrayItem(selectedTransmissions, val)
 const toggleFuel = (val) => toggleArrayItem(selectedFuels, val)
 
@@ -238,6 +242,7 @@ function resetFilters() {
   selectedMake.value = ''
   selectedModel.value = ''
   selectedConditions.value = ['Used']
+  conditionTouched.value = false
   selectedMinPrice.value = ''
   selectedMaxPrice.value = ''
   selectedMinYear.value = ''
@@ -399,7 +404,7 @@ function resetFilters() {
             >
               <span class="inline-flex items-center gap-1.5">
                 <span>Pre-Owned</span>
-                <span v-if="selectedConditions.length" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
+                <span v-if="selectedConditions.length && (!isDefaultCondition || conditionTouched)" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
               </span>
               <svg
                 class="w-4 h-4 text-[#0072BC] transition-transform duration-200"
