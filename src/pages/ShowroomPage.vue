@@ -124,7 +124,7 @@ function toggleArrayItem(listRef, value) {
 
 const toggleCondition = (val) => {
   conditionTouched.value = true
-  toggleArrayItem(selectedConditions, val)
+  selectedConditions.value = [val]
 }
 const toggleTransmission = (val) => toggleArrayItem(selectedTransmissions, val)
 const toggleFuel = (val) => toggleArrayItem(selectedFuels, val)
@@ -857,7 +857,7 @@ function onCardClick(vehicleId, event) {
               @click="toggleSidebarGroup('condition')"
             >
               <span class="inline-flex items-center gap-1.5">
-                <span>Pre-Owned</span>
+                <span>{{ selectedConditions.includes('New') ? 'New' : 'Pre-Owned' }}</span>
                 <span v-if="selectedConditions.length && (!isDefaultCondition || conditionTouched)" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
               </span>
               <svg
