@@ -111,7 +111,7 @@ const selectedMaxYear = ref('')
 const selectedMinPrice = ref('')
 const selectedMaxPrice = ref('')
 const selectedMaxMileage = ref('')
-const selectedConditions = ref([])
+const selectedConditions = ref(['Used'])
 const selectedTransmissions = ref([])
 const selectedFuels = ref([])
 
@@ -320,6 +320,10 @@ watch(
   },
 )
 
+const isDefaultCondition = computed(
+  () => selectedConditions.value.length === 1 && selectedConditions.value[0] === 'Used',
+)
+
 const activeFilterCount = computed(() => {
   return (
     [
@@ -331,7 +335,7 @@ const activeFilterCount = computed(() => {
       selectedMaxPrice.value,
       selectedMaxMileage.value,
     ].filter(Boolean).length +
-    selectedConditions.value.length +
+    (isDefaultCondition.value ? 0 : selectedConditions.value.length) +
     selectedTransmissions.value.length +
     selectedFuels.value.length
   )
@@ -354,7 +358,7 @@ function resetFilters() {
   selectedMinPrice.value = ''
   selectedMaxPrice.value = ''
   selectedMaxMileage.value = ''
-  selectedConditions.value = []
+  selectedConditions.value = ['Used']
   selectedTransmissions.value = []
   selectedFuels.value = []
   sortBy.value = 'price-asc'
@@ -630,7 +634,7 @@ function onCardClick(vehicleId, event) {
                     :value="selectedConditions[0] === 'New' ? 'New' : ''"
                     aria-label="Vehicle Type"
                     class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
-                    @change="selectedConditions = $event.target.value ? [$event.target.value] : []"
+                    @change="selectedConditions = $event.target.value ? [$event.target.value] : ['Used']"
                   >
                     <option value="">Pre-Owned</option>
                     <option value="New">New</option>

@@ -12,7 +12,7 @@ const { stockVehicles, isLoading } = useStockFeed()
 const query = ref('')
 const selectedMake = ref('')
 const selectedModel = ref('')
-const selectedConditions = ref([])
+const selectedConditions = ref(['Used'])
 const selectedMinPrice = ref('')
 const selectedMaxPrice = ref('')
 const selectedMinYear = ref('')
@@ -163,6 +163,10 @@ const filteredFeaturedVehicles = computed(() => {
   return list
 })
 
+const isDefaultCondition = computed(
+  () => selectedConditions.value.length === 1 && selectedConditions.value[0] === 'Used',
+)
+
 const activeFilterCount = computed(() => {
   return (
     [
@@ -175,7 +179,7 @@ const activeFilterCount = computed(() => {
       selectedMaxYear.value,
       selectedMaxMileage.value,
     ].filter(Boolean).length +
-    selectedConditions.value.length +
+    (isDefaultCondition.value ? 0 : selectedConditions.value.length) +
     selectedTransmissions.value.length +
     selectedFuels.value.length
   )
@@ -233,7 +237,7 @@ function resetFilters() {
   query.value = ''
   selectedMake.value = ''
   selectedModel.value = ''
-  selectedConditions.value = []
+  selectedConditions.value = ['Used']
   selectedMinPrice.value = ''
   selectedMaxPrice.value = ''
   selectedMinYear.value = ''
