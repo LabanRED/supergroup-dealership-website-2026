@@ -852,7 +852,7 @@ function onCardClick(vehicleId, event) {
               @click="toggleSidebarGroup('condition')"
             >
               <span class="inline-flex items-center gap-1.5">
-                <span>Vehicle Type</span>
+                <span>Pre-Owned</span>
                 <span v-if="selectedConditions.length" class="w-1.5 h-1.5 rounded-full bg-[#2FA6F3]"></span>
               </span>
               <svg
