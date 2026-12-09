@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { useDevicePreview } from '../../composables/useDevicePreview.js'
 import sellYourCarImage from '../../images/supergroup-sell-your-car-cart-image.webp'
 import dealersImage from '../../images/supergroup-dealers-cart-image.webp'
@@ -44,13 +44,47 @@ const slides = [
 ]
 
 const trackRef = ref(null)
+const stageRef = ref(null)
 const activeIndex = ref(1)
+const stageVisible = ref(false)
+const backCardsRevealed = ref(false)
 let isProgrammaticScroll = false
 let scrollTimeout = null
+let revealTimer = null
+let stageObserver = null
 let dragStartX = 0
 let isDraggingStage = false
 
+onMounted(() => {
+  if (!stageRef.value || typeof IntersectionObserver === 'undefined') {
+    stageVisible.value = true
+    backCardsRevealed.value = true
+    return
+  }
+
+  stageObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        stageVisible.value = true
+        revealTimer = window.setTimeout(() => {
+          backCardsRevealed.value = true
+        }, 550)
+        stageObserver?.disconnect()
+      }
+    },
+    { threshold: 0.25 },
+  )
+  stageObserver.observe(stageRef.value)
+})
+
+onUnmounted(() => {
+  stageObserver?.disconnect()
+  if (revealTimer) window.clearTimeout(revealTimer)
+})
+
 function scrollToIndex(index) {
+  stageVisible.value = true
+  backCardsRevealed.value = true
   const normalized = (index + slides.length) % slides.length
   activeIndex.value = normalized
 
@@ -78,10 +112,25 @@ function scrollToIndex(index) {
 function getDesktopCardStyle(index) {
   const rel = (index - activeIndex.value + slides.length) % slides.length
   if (rel === 0) {
+    if (!stageVisible.value) {
+      return {
+        transform: 'translateX(0%) translateY(18px) scale(0.96) rotateY(0deg)',
+        zIndex: 30,
+        opacity: 0,
+      }
+    }
     return {
-      transform: 'translateX(0%) scale(1) rotateY(0deg)',
+      transform: 'translateX(0%) translateY(0px) scale(1) rotateY(0deg)',
       zIndex: 30,
       opacity: 1,
+    }
+  }
+  if (!backCardsRevealed.value) {
+    return {
+      transform: 'translateX(0%) scale(0.84) rotateY(0deg)',
+      zIndex: 10,
+      opacity: 0,
+      pointerEvents: 'none',
     }
   }
   if (rel === 1) {
@@ -216,6 +265,7 @@ function handleScroll() {
 
     <!-- Desktop Single-Row Rotating Coverflow Stage -->
     <div
+      ref="stageRef"
       data-no-reveal
       class="relative mx-auto max-w-[1100px] min-h-[540px] items-center justify-center overflow-visible select-none cursor-grab active:cursor-grabbing"
       :class="activeDevice === 'mobile' ? 'hidden' : 'hidden md:flex'"
@@ -240,7 +290,7 @@ function handleScroll() {
       <article
         v-for="(slide, idx) in slides"
         :key="slide.id"
-        class="absolute w-[420px] max-w-[44vw] rounded-[28px] border border-neutral-200 hover:border-[#0072BC] bg-white p-6 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        class="absolute w-[420px] max-w-[44vw] rounded-[28px] border border-neutral-200 hover:border-[#0072BC] bg-white p-6 flex flex-col justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
         :class="
           activeIndex === idx
             ? 'shadow-[0_20px_50px_rgba(0,10,49,0.14)] cursor-default'
