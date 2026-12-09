@@ -295,8 +295,8 @@ function submitSearch() {
               aria-label="Vehicle Type"
               class="w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-xs text-neutral-800 focus:outline-none focus:border-[#0072BC]"
             >
-              <option value="">Vehicle Type</option>
-              <option v-for="cond in conditions" :key="cond.value" :value="cond.value">{{ cond.label }}</option>
+              <option value="">Pre-Owned</option>
+              <option value="New">New</option>
             </select>
 
             <select
