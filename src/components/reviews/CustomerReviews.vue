@@ -185,7 +185,7 @@ onUnmounted(() => {
       :class="activeDevice === 'mobile' ? 'block' : 'block md:hidden'"
     >
       <h2 class="mb-3">
-        What Our Clients<br />Say About Us
+        What Our Customers<br />Say About Us
       </h2>
       <p class="text-neutral-600" style="color: #525252;">
         Real stories from real handover days and service bays across our dealerships.
@@ -201,7 +201,7 @@ onUnmounted(() => {
         class="font-poppins"
         style="font-size: 48px; line-height: 64px;"
       >
-        <span class="block font-normal text-[#A7A9AC]">What Our Clients</span>
+        <span class="block font-normal text-[#A7A9AC]">What Our Customers</span>
         <span class="block font-medium text-[#0072BC]">Say About Us</span>
       </h2>
       <p class="text-neutral-600 mt-4" style="color: #525252;">
