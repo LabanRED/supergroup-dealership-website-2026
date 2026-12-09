@@ -172,6 +172,7 @@
 
 @media (min-width: 768px) {
   html {
+    scroll-behavior: smooth;
     scroll-snap-type: y proximity;
     scroll-padding-top: 118px;
   }
@@ -180,13 +181,14 @@
   main > section,
   footer {
     scroll-snap-align: start;
+    scroll-snap-stop: normal;
   }
 
   .scroll-reveal-section {
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(16px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
   }
 

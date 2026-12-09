@@ -50,6 +50,7 @@ const stageVisible = ref(false)
 const backCardsRevealed = ref(false)
 let isProgrammaticScroll = false
 let scrollTimeout = null
+let stageDelayTimer = null
 let revealTimer = null
 let stageObserver = null
 let dragStartX = 0
@@ -65,10 +66,12 @@ onMounted(() => {
   stageObserver = new IntersectionObserver(
     ([entry]) => {
       if (entry.isIntersecting) {
-        stageVisible.value = true
-        revealTimer = window.setTimeout(() => {
-          backCardsRevealed.value = true
-        }, 550)
+        stageDelayTimer = window.setTimeout(() => {
+          stageVisible.value = true
+          revealTimer = window.setTimeout(() => {
+            backCardsRevealed.value = true
+          }, 550)
+        }, 600)
         stageObserver?.disconnect()
       }
     },
@@ -79,6 +82,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   stageObserver?.disconnect()
+  if (stageDelayTimer) window.clearTimeout(stageDelayTimer)
   if (revealTimer) window.clearTimeout(revealTimer)
 })
 
@@ -290,7 +294,7 @@ function handleScroll() {
       <article
         v-for="(slide, idx) in slides"
         :key="slide.id"
-        class="absolute w-[420px] max-w-[44vw] rounded-[28px] border border-neutral-200 hover:border-[#0072BC] bg-white p-6 flex flex-col justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        class="absolute w-[420px] max-w-[44vw] rounded-[28px] border border-neutral-200 hover:border-[#0072BC] bg-white p-6 flex flex-col justify-between transition-all duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
         :class="
           activeIndex === idx
             ? 'shadow-[0_20px_50px_rgba(0,10,49,0.14)] cursor-default'
