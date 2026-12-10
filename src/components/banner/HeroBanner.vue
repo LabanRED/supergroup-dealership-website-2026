@@ -49,8 +49,8 @@ onUnmounted(() => {
       class="relative overflow-hidden bg-[#000A31] text-white flex flex-col items-center justify-start text-center rounded-none"
       :class="
         activeDevice === 'mobile'
-          ? 'px-6 pt-12 pb-[386px]'
-          : 'px-6 pt-12 pb-[386px] md:min-h-[740px] md:px-14 md:pt-[86px] md:pb-44'
+          ? 'px-6 pt-12 pb-[506px]'
+          : 'px-6 pt-12 pb-[506px] md:min-h-[740px] md:px-14 md:pt-[86px] md:pb-44'
       "
     >
       <!-- Mobile Background Video (Crossfade Loop) -->
@@ -90,7 +90,7 @@ onUnmounted(() => {
       <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-5 hero-intro-overlay"
-        :class="activeDevice === 'mobile' ? 'pb-72' : 'pb-72 md:pb-8'"
+        :class="activeDevice === 'mobile' ? 'pb-[408px]' : 'pb-[408px] md:pb-8'"
       >
         <p
           class="font-poppins font-semibold text-center text-white select-none drop-shadow-[0_4px_24px_rgba(0,10,49,0.55)]"
