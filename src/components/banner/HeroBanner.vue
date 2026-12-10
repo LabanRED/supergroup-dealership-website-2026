@@ -50,7 +50,7 @@ onUnmounted(() => {
       :class="
         activeDevice === 'mobile'
           ? 'px-6 pt-12 pb-[126px]'
-          : 'px-6 pt-12 pb-[126px] md:min-h-[640px] md:px-14 md:pt-[86px] md:pb-44'
+          : 'px-6 pt-12 pb-[126px] md:min-h-[940px] md:px-14 md:pt-[86px] md:pb-44'
       "
     >
       <!-- Mobile Background Video (Crossfade Loop) -->
