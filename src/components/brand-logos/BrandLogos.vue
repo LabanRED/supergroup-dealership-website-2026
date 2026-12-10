@@ -20,9 +20,12 @@ const brands = Object.entries(logoModules)
 <template>
   <section
     class="relative z-20 !mb-0 mx-auto max-w-[1600px] px-[10px] md:px-10 pt-6 pb-0"
-    :class="activeDevice === 'mobile' ? '' : 'md:!-mt-[160px] md:pt-0'"
+    :class="activeDevice === 'mobile' ? '' : 'md:!-mt-[260px] md:pt-0'"
   >
-    <div class="text-center mb-6">
+    <div
+      class="text-center mb-6"
+      :class="activeDevice === 'mobile' ? '' : 'md:mb-16'"
+    >
       <p
         class="text-lg text-neutral-500 mb-1"
         :class="
