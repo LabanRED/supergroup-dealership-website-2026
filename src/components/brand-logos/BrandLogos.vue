@@ -36,7 +36,13 @@ const brands = Object.entries(logoModules)
       >
         Representing
       </p>
-      <h2>
+      <h2
+        :class="
+          activeDevice === 'mobile'
+            ? ''
+            : 'md:!text-white md:drop-shadow-[0_2px_12px_rgba(0,10,49,0.45)]'
+        "
+      >
         36 Distinguished Brands
       </h2>
     </div>
