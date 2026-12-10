@@ -23,25 +23,21 @@ const brands = Object.entries(logoModules)
     :class="activeDevice === 'mobile' ? '' : 'md:!-mt-[310px] md:pt-0'"
   >
     <div
-      class="text-center mb-6"
+      class="text-center mb-16"
       :class="activeDevice === 'mobile' ? '' : 'md:mb-[114px]'"
     >
       <p
-        class="text-lg text-neutral-500 mb-1"
+        class="text-lg !text-white drop-shadow-[0_2px_10px_rgba(0,10,49,0.45)] mb-1"
         :class="
           activeDevice === 'mobile'
             ? ''
-            : 'md:!text-[28px] md:leading-snug md:!text-white md:drop-shadow-[0_2px_10px_rgba(0,10,49,0.45)]'
+            : 'md:!text-[28px] md:leading-snug'
         "
       >
         Representing
       </p>
       <h2
-        :class="
-          activeDevice === 'mobile'
-            ? ''
-            : 'md:!text-white md:drop-shadow-[0_2px_12px_rgba(0,10,49,0.45)]'
-        "
+        class="!text-white drop-shadow-[0_2px_12px_rgba(0,10,49,0.45)]"
       >
         36 Distinguished Brands
       </h2>

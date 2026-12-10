@@ -160,7 +160,7 @@ function submitSearch() {
       embedded
         ? '!my-0 w-full text-left'
         : [
-            '!-mt-24 !mb-6 px-[10px]',
+            '!-mt-[356px] !mb-6 px-[10px]',
             activeDevice === 'mobile' ? 'block' : 'block md:hidden',
           ]
     "
