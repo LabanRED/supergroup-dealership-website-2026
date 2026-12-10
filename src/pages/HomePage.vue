@@ -30,8 +30,8 @@ const heroSequenceReady = ref(false)
       <MobileSearch />
     </div>
 
-    <!-- Brand Logos & Divider (fade in after mobile filter on mobile) -->
-    <div class="mobile-brands-reveal">
+    <!-- Brand Logos & Divider (fade in from bottom after search bar on both mobile & desktop) -->
+    <div class="brands-intro-reveal" data-no-reveal>
       <BrandLogos />
       <SupergroupDivider />
     </div>
@@ -51,9 +51,17 @@ const heroSequenceReady = ref(false)
 </template>
 
 <style scoped>
-/* Mobile-only staggered intro after hero logo */
-.mobile-intro-active .mobile-filter-reveal,
-.mobile-intro-active .mobile-brands-reveal {
+/* Brand logos & divider fade up after search bar on both desktop and mobile */
+.brands-intro-reveal {
+  opacity: 0;
+}
+
+.mobile-sequence-ready .brands-intro-reveal {
+  animation: mobileIntroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 4.35s both;
+}
+
+/* Mobile-only staggered intro for filter after hero logo */
+.mobile-intro-active .mobile-filter-reveal {
   opacity: 0;
 }
 
@@ -61,29 +69,20 @@ const heroSequenceReady = ref(false)
   animation: mobileIntroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 3.85s both;
 }
 
-.mobile-intro-active.mobile-sequence-ready .mobile-brands-reveal {
-  animation: mobileIntroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 4.35s both;
-}
-
 @media (max-width: 767px) {
-  .mobile-filter-reveal,
-  .mobile-brands-reveal {
+  .mobile-filter-reveal {
     opacity: 0;
   }
 
   .mobile-sequence-ready .mobile-filter-reveal {
     animation: mobileIntroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 3.85s both;
   }
-
-  .mobile-sequence-ready .mobile-brands-reveal {
-    animation: mobileIntroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 4.35s both;
-  }
 }
 
 @keyframes mobileIntroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;

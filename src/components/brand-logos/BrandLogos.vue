@@ -47,15 +47,7 @@ const brands = Object.entries(logoModules)
       </h2>
     </div>
 
-    <div class="relative overflow-hidden">
-      <!-- Edge fades -->
-      <div
-        class="pointer-events-none absolute inset-y-0 left-0 w-10 md:w-16 bg-gradient-to-r from-white to-transparent z-10"
-      ></div>
-      <div
-        class="pointer-events-none absolute inset-y-0 right-0 w-10 md:w-16 bg-gradient-to-l from-white to-transparent z-10"
-      ></div>
-
+    <div class="relative overflow-hidden brand-marquee-mask">
       <!-- Infinite marquee track -->
       <div class="brand-marquee-track flex w-max items-center hover:[animation-play-state:paused]">
         <div
@@ -89,6 +81,23 @@ const brands = Object.entries(logoModules)
   100% {
     transform: translateX(-50%);
   }
+}
+
+.brand-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
 }
 
 .brand-marquee-track {
