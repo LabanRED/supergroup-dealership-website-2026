@@ -365,7 +365,7 @@ function scrollToCalculator() {
             :class="activeDevice === 'mobile' ? '' : 'lg:col-start-1 lg:col-span-6 lg:row-start-1'"
           >
             <div
-              class="relative w-full aspect-[16/11] rounded-2xl overflow-hidden bg-neutral-100"
+              class="group/gallery relative w-full aspect-[16/11] rounded-2xl overflow-hidden bg-neutral-100"
               :class="activeDevice === 'mobile' ? '' : 'lg:aspect-auto lg:h-[min(560px,calc(100vh-300px))] lg:min-h-[380px]'"
             >
               <div
@@ -376,14 +376,19 @@ function scrollToCalculator() {
                 @mousedown="handleGalleryMouseDown"
                 @dragstart.prevent
               >
-                <img
+                <div
                   v-for="(img, idx) in vehicle.images"
                   :key="idx"
-                  :src="img"
-                  :alt="`${vehicle.name} photo ${idx + 1}`"
-                  draggable="false"
-                  class="w-full h-full shrink-0 snap-start snap-always object-cover"
-                />
+                  class="w-full h-full shrink-0 snap-start snap-always overflow-hidden"
+                >
+                  <img
+                    :src="img"
+                    :alt="`${vehicle.name} photo ${idx + 1}`"
+                    draggable="false"
+                    class="w-full h-full object-cover transition-transform duration-700 ease-out"
+                    :class="idx === activeImage ? 'group-hover/gallery:scale-[1.15]' : ''"
+                  />
+                </div>
               </div>
 
               <!-- Main Gallery Left / Right Chevrons -->

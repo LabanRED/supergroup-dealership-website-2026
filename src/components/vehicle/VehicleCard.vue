@@ -80,16 +80,21 @@ function onCardClick(event) {
         @mousedown="handleGalleryMouseDown"
         @dragstart.prevent
       >
-        <img
+        <div
           v-for="(img, idx) in (vehicle.cardImages || vehicle.images).slice(0, 12)"
           :key="idx"
-          :src="idx === 0 || idx <= activeImage + 1 ? img : undefined"
-          :alt="`${vehicle.name} photo ${idx + 1}`"
-          :loading="idx === 0 && eagerImage ? 'eager' : 'lazy'"
-          decoding="async"
-          draggable="false"
-          class="w-full h-full shrink-0 snap-start snap-always object-cover transition-transform duration-700 ease-out group-hover/gallery:scale-[1.15]"
-        />
+          class="w-full h-full shrink-0 snap-start snap-always overflow-hidden"
+        >
+          <img
+            :src="idx === 0 || idx <= activeImage + 1 ? img : undefined"
+            :alt="`${vehicle.name} photo ${idx + 1}`"
+            :loading="idx === 0 && eagerImage ? 'eager' : 'lazy'"
+            decoding="async"
+            draggable="false"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out"
+            :class="idx === activeImage ? 'group-hover/gallery:scale-[1.15]' : ''"
+          />
+        </div>
       </div>
 
       <VehicleBadges
