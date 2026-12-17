@@ -45,7 +45,7 @@ const navItems = [
   { label: 'ABOUT US', href: null },
   { label: 'CAREERS', href: null },
   { label: 'CONTACT US', href: null },
-  // { label: 'EXPLORE CHARGING STATION', href: null, isChargingStation: true },
+  { label: 'EXPLORE CHARGING STATION', href: null, isChargingStation: true },
 ]
 
 const deviceModes = [
@@ -197,8 +197,7 @@ function closeMenus() {
           </a>
           <span
             v-else
-            class="group inline-flex items-center gap-2 text-neutral-300 transition-colors select-none whitespace-nowrap"
-            :class="item.isChargingStation ? 'cursor-pointer hover:text-white' : 'cursor-default'"
+            class="group inline-flex items-center gap-2 text-neutral-300 transition-colors select-none whitespace-nowrap cursor-default"
           >
             <span>{{ item.label }}</span>
             <svg
