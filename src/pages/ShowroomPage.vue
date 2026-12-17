@@ -1154,7 +1154,7 @@ function onCardClick(vehicleId, event) {
         @click="onCardClick(vehicle.id, $event)"
       >
         <!-- Scrollable Vehicle Photo Gallery with Condition Pill & Favorite Heart -->
-        <div class="relative aspect-[16/11] bg-neutral-100 overflow-hidden">
+        <div class="group/gallery relative aspect-[16/11] bg-neutral-100 overflow-hidden">
           <div
             :ref="(el) => setGalleryRef(vehicle.id, el)"
             class="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth cursor-grab active:cursor-grabbing select-none"
@@ -1171,7 +1171,7 @@ function onCardClick(vehicleId, event) {
               :loading="idx === 0 ? 'eager' : 'lazy'"
               decoding="async"
               draggable="false"
-              class="w-full h-full shrink-0 snap-start snap-always object-cover"
+              class="w-full h-full shrink-0 snap-start snap-always object-cover transition-transform duration-700 ease-out group-hover/gallery:scale-[1.15]"
             />
           </div>
 
