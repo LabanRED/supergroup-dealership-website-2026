@@ -45,7 +45,7 @@ const navItems = [
   { label: 'ABOUT US', href: null },
   { label: 'CAREERS', href: null },
   { label: 'CONTACT US', href: null },
-  { label: 'EXPLORE CHARGING STATION', href: null, isChargingStation: true },
+  // { label: 'EXPLORE CHARGING STATION', href: null, isChargingStation: true },
 ]
 
 const deviceModes = [
