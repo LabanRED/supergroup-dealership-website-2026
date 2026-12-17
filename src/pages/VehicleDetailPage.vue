@@ -143,7 +143,7 @@ function scrollToCalculator() {
     <!-- Full-Width Sticky Top Section (White at rest, Navbar colour edge-to-edge on scroll) -->
     <div
       ref="topSectionRef"
-      class="sticky top-0 z-40 w-full transition-colors duration-200"
+      class="sticky top-0 z-40 w-full transition-colors duration-200 vdp-header-fade"
       :class="isScrolled ? 'border-b border-white/10 shadow-md' : 'bg-white'"
       :style="isScrolled ? { backgroundColor: chromeBg } : undefined"
     >
@@ -353,6 +353,7 @@ function scrollToCalculator() {
       >
         <!-- Main VDP Grid (Stacked on Mobile, Equal-Height 6/6 Top Row + 8/4 Details Row on Desktop) -->
         <div
+          class="vdp-hero-fade"
           :class="
             activeDevice === 'mobile'
               ? 'space-y-5'
@@ -578,3 +579,33 @@ function scrollToCalculator() {
     </div>
   </div>
 </template>
+
+<style scoped>
+.vdp-header-fade {
+  animation: vdpFadeIn 0.6s ease-out both;
+}
+
+.vdp-hero-fade {
+  animation: vdpFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+@keyframes vdpFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vdpFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
